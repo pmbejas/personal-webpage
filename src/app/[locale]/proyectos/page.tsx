@@ -6,6 +6,10 @@ import { CatalogoProyectos } from "@/components/proyectos/CatalogoProyectos";
 import { CtaContacto } from "@/components/diseno-v2/CtaContacto";
 import { FondoHumoSutil } from "@/components/animacion/FondoHumoSutil";
 import { VERSION_SITIO } from "@/data/datosVersion";
+import {
+  IMAGEN_OPENGRAPH_SITIO,
+  IMAGENES_TWITTER_SITIO,
+} from "@/data/metadatosSociales";
 
 export async function generateMetadata({
   params,
@@ -31,6 +35,13 @@ export async function generateMetadata({
       description: t("descripcion"),
       locale: locale === "en" ? "en_US" : locale === "pt" ? "pt_BR" : "es_ES",
       type: "website",
+      images: IMAGEN_OPENGRAPH_SITIO,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("titulo"),
+      description: t("descripcion"),
+      images: IMAGENES_TWITTER_SITIO,
     },
   };
 }

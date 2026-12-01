@@ -4,6 +4,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { servicioCatalogo } from "@/services/ServicioCatalogo";
 import { ExperienciaCotizador } from "@/components/cotizador/ExperienciaCotizador";
 import { EsqueletoCotizador } from "@/components/cotizador/EsqueletoCotizador";
+import {
+  IMAGEN_OPENGRAPH_SITIO,
+  IMAGENES_TWITTER_SITIO,
+} from "@/data/metadatosSociales";
 
 export async function generateMetadata({
   params,
@@ -29,6 +33,13 @@ export async function generateMetadata({
       description: t("descripcion"),
       locale: locale === "en" ? "en_US" : locale === "pt" ? "pt_BR" : "es_ES",
       type: "website",
+      images: IMAGEN_OPENGRAPH_SITIO,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("titulo"),
+      description: t("descripcion"),
+      images: IMAGENES_TWITTER_SITIO,
     },
   };
 }

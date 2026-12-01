@@ -16,6 +16,10 @@ import { servicioCatalogo } from "@/services/ServicioCatalogo";
 import { WordmarkLogo } from "@/components/layout/WordmarkLogo";
 import { IsotipoLogo } from "@/components/layout/IsotipoLogo";
 import { FondoHumoSutil } from "@/components/animacion/FondoHumoSutil";
+import {
+  IMAGEN_OPENGRAPH_SITIO,
+  IMAGENES_TWITTER_SITIO,
+} from "@/data/metadatosSociales";
 
 interface ParametrosPagina {
   params: Promise<{
@@ -52,6 +56,18 @@ export async function generateMetadata({
         en: `/en/presupuesto/${codigoLimpio}`,
         pt: `/pt/presupuesto/${codigoLimpio}`,
       },
+    },
+    openGraph: {
+      title: `${traducciones("titulo")} | ${codigoLimpio} - Pablo Bejas`,
+      description: traducciones("subtitulo"),
+      type: "website",
+      images: IMAGEN_OPENGRAPH_SITIO,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${traducciones("titulo")} | ${codigoLimpio} - Pablo Bejas`,
+      description: traducciones("subtitulo"),
+      images: IMAGENES_TWITTER_SITIO,
     },
   };
 }

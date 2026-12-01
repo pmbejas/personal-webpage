@@ -7,6 +7,10 @@ import { getMessages, setRequestLocale, getTranslations } from "next-intl/server
 import { notFound } from "next/navigation";
 import { ruteo } from "@/i18n/routing";
 import { WarmUpBackend } from "@/components/sistema/WarmUpBackend";
+import {
+  IMAGEN_OPENGRAPH_SITIO,
+  IMAGENES_TWITTER_SITIO,
+} from "@/data/metadatosSociales";
 import "../globals.css";
 
 const inter = Inter({
@@ -65,17 +69,19 @@ export async function generateMetadata({
       description: t("descripcion"),
       locale: locale === "en" ? "en_US" : locale === "pt" ? "pt_BR" : "es_ES",
       type: "website",
+      images: IMAGEN_OPENGRAPH_SITIO,
     },
     twitter: {
       card: "summary_large_image",
       title: t("titulo"),
       description: t("descripcion"),
+      images: IMAGENES_TWITTER_SITIO,
     },
     icons: {
       icon: [
         { url: "/favicon.svg", type: "image/svg+xml" },
       ],
-      apple: "/favicon.svg",
+      apple: "/apple-touch-icon.png",
     },
   };
 }
