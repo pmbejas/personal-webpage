@@ -15,7 +15,7 @@ import {
 import { Link } from "@/i18n/routing";
 import { CONFIGURACION_CONTACTO } from "@/data/datosContacto";
 import { WordmarkLogo } from "@/components/layout/WordmarkLogo";
-import { IsotipoLogo } from "@/components/layout/IsotipoLogo";
+import { LogoRobotAnimado } from "@/components/ui/LogoRobotAnimado";
 
 /**
  * Tarjeta Lateral Fija con fotografía difusa y accesos directos.
@@ -78,7 +78,7 @@ export function TarjetaLateralFija() {
               className="absolute inset-x-2 bottom-2 top-4 rounded-full bg-[rgb(var(--tema-acento-claro-rgb)/0.25)] blur-md pointer-events-none transition-all duration-300"
               aria-hidden="true"
             />
-            <IsotipoLogo className="h-full w-auto relative z-10" />
+            <LogoRobotAnimado size={84} className="h-full w-auto relative z-10" />
           </div>
           <div className="relative flex items-end pb-0.5 sm:pb-1">
             <WordmarkLogo className="h-10 sm:h-11 w-auto drop-shadow-[0_4px_14px_rgba(0,0,0,0.7)]" />
