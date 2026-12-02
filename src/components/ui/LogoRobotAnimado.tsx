@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useId } from "react";
 
 const RELACION_ASPECTO_ISOTIPO = 144 / 212;

@@ -7,6 +7,7 @@ import { getMessages, setRequestLocale, getTranslations } from "next-intl/server
 import { notFound } from "next/navigation";
 import { ruteo } from "@/i18n/routing";
 import { WarmUpBackend } from "@/components/sistema/WarmUpBackend";
+import { WidgetChatbotBracey } from "@/components/chatbot/WidgetChatbotBracey";
 import {
   IMAGEN_OPENGRAPH_SITIO,
   IMAGENES_TWITTER_SITIO,
@@ -125,6 +126,7 @@ export default async function LayoutLocalizado({
             <div className="relative z-10 flex flex-col min-h-screen overflow-x-clip w-full max-w-full">
               {children}
             </div>
+            <WidgetChatbotBracey />
           </MotionConfig>
         </NextIntlClientProvider>
       </body>

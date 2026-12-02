@@ -491,5 +491,32 @@
     "titulo": "Página não encontrada",
     "descripcion": "A rota que você está procurando não existe ou foi movida. Você pode voltar ao portfólio principal ou abrir o orçador ao vivo.",
     "volverInicio": "Voltar ao início"
+  },
+  "chatbot": {
+    "tituloPanel": "Assistente comercial Bracey AI",
+    "subtituloHeader": "Levantamento e orçamento PDF",
+    "abrirChat": "Abrir assistente Bracey AI",
+    "cerrar": "Fechar chat",
+    "minimizar": "Minimizar",
+    "ctaBoton": "Orçar sua ideia",
+    "nuevaConversacion": "Iniciar nova conversa",
+    "progresoRelevamiento": "Levantamento do projeto",
+    "bienvenida": "Olá! Sou o Bracey, assistente de IA do Pablo. Conte que site ou sistema você quer criar: faço algumas perguntas rápidas, definimos escopo e limites e gero um orçamento orientativo em PDF.",
+    "sugerencia1": "Quero orçar um site",
+    "sugerencia2": "Preciso vender produtos online",
+    "sugerencia3": "Tenho uma ideia de sistema sob medida",
+    "placeholderInput": "Conte sobre o seu projeto...",
+    "enviar": "Enviar mensagem",
+    "detener": "Parar resposta",
+    "avisoPie": "Estimativas IA orientativas · Não vinculantes",
+    "etiquetaEstimacionIa": "Estimativa IA · Não vinculante",
+    "modalidad": "Modalidade",
+    "estimadoAprox": "Aproximado",
+    "aConvenir": "A combinar",
+    "notaNoVinculanteTarjeta": "Gerado por IA com escopo e limites definidos. Valores aproximados e sujeitos à validação formal com o Pablo.",
+    "descargarPdf": "Baixar Orçamento PDF",
+    "verDetalle": "Ver validação",
+    "hablarPorWhatsApp": "Falar com Pablo no WhatsApp",
+    "abrirCotizador": "Abrir Orçador Online"
   }
 }

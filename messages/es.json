@@ -491,5 +491,32 @@
     "titulo": "Página no encontrada",
     "descripcion": "La ruta que estás buscando no existe o fue movida. Podés volver al portafolio principal o abrir el cotizador en vivo.",
     "volverInicio": "Volver al inicio"
+  },
+  "chatbot": {
+    "tituloPanel": "Asistente comercial Bracey AI",
+    "subtituloHeader": "Relevamiento y presupuesto PDF",
+    "abrirChat": "Abrir asistente Bracey AI",
+    "cerrar": "Cerrar chat",
+    "minimizar": "Minimizar",
+    "ctaBoton": "Cotizá tu idea",
+    "nuevaConversacion": "Iniciar nueva conversación",
+    "progresoRelevamiento": "Relevamiento del proyecto",
+    "bienvenida": "¡Hola! Soy Bracey, el asistente IA de Pablo. Contame qué sitio web o sistema querés crear: te hago unas preguntas breves, fijamos alcances y límites, y te armo un presupuesto orientativo en PDF.",
+    "sugerencia1": "Quiero cotizar un sitio web",
+    "sugerencia2": "Necesito vender productos online",
+    "sugerencia3": "Tengo una idea de sistema a medida",
+    "placeholderInput": "Contame tu idea o respondé a Bracey...",
+    "enviar": "Enviar mensaje",
+    "detener": "Detener respuesta",
+    "avisoPie": "Estimaciones IA orientativas · No vinculantes",
+    "etiquetaEstimacionIa": "Estimación IA · No vinculante",
+    "modalidad": "Modalidad",
+    "estimadoAprox": "Aproximado",
+    "aConvenir": "A convenir",
+    "notaNoVinculanteTarjeta": "Generado por IA con alcances y límites acordados. Los valores son aproximados y sujetos a validación formal con Pablo.",
+    "descargarPdf": "Descargar Presupuesto PDF",
+    "verDetalle": "Ver validación",
+    "hablarPorWhatsApp": "Hablar con Pablo por WhatsApp",
+    "abrirCotizador": "Abrir Cotizador Online"
   }
 }

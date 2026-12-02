@@ -491,5 +491,32 @@
     "titulo": "Page not found",
     "descripcion": "The route you are looking for does not exist or was moved. You can return to the main portfolio or open the live quote builder.",
     "volverInicio": "Back to home"
+  },
+  "chatbot": {
+    "tituloPanel": "Bracey AI Commercial Assistant",
+    "subtituloHeader": "Scope discovery & PDF estimate",
+    "abrirChat": "Open Bracey AI assistant",
+    "cerrar": "Close chat",
+    "minimizar": "Minimize",
+    "ctaBoton": "Estimate your idea",
+    "nuevaConversacion": "Start new conversation",
+    "progresoRelevamiento": "Project discovery",
+    "bienvenida": "Hi! I'm Bracey, Pablo's AI assistant. Tell me about the website or software you want to build: I'll ask a few quick questions, define scope and limits, and generate an orientative PDF estimate.",
+    "sugerencia1": "I want a quote for a website",
+    "sugerencia2": "I need to sell products online",
+    "sugerencia3": "I have a custom software / SaaS idea",
+    "placeholderInput": "Tell me about your project...",
+    "enviar": "Send message",
+    "detener": "Stop response",
+    "avisoPie": "Orientative AI estimates · Non-binding",
+    "etiquetaEstimacionIa": "AI Estimate · Non-binding",
+    "modalidad": "Mode",
+    "estimadoAprox": "Approx.",
+    "aConvenir": "To be agreed",
+    "notaNoVinculanteTarjeta": "AI-generated with agreed scope & limits. Prices are approximate and subject to formal review with Pablo.",
+    "descargarPdf": "Download PDF Estimate",
+    "verDetalle": "View validation",
+    "hablarPorWhatsApp": "Chat with Pablo on WhatsApp",
+    "abrirCotizador": "Open Online Quote Builder"
   }
 }
