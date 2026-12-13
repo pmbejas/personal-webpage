@@ -16,7 +16,7 @@ function construirUrlLocalizada(
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const urlBase = (
-    process.env.NEXT_PUBLIC_SITIO_URL || "https://pablobejas.vercel.app"
+    process.env.NEXT_PUBLIC_SITIO_URL || "https://pablobejasdev.com.ar"
   ).replace(/\/$/, "");
   const fechaModificacion = new Date();
 

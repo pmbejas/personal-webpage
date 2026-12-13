@@ -40,7 +40,7 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadatos.inicio" });
   const urlBaseSitio =
-    process.env.NEXT_PUBLIC_SITIO_URL || "https://pablobejas.vercel.app";
+    process.env.NEXT_PUBLIC_SITIO_URL || "https://pablobejasdev.com.ar";
 
   return {
     metadataBase: new URL(urlBaseSitio),

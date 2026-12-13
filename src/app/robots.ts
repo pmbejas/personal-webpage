@@ -5,7 +5,7 @@ import type { MetadataRoute } from "next";
  */
 export default function robots(): MetadataRoute.Robots {
   const urlBase =
-    process.env.NEXT_PUBLIC_SITIO_URL || "https://pablobejas.vercel.app";
+    process.env.NEXT_PUBLIC_SITIO_URL || "https://pablobejasdev.com.ar";
 
   return {
     rules: {

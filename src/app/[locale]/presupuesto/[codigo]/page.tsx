@@ -391,7 +391,7 @@ export default async function PaginaValidacionPresupuesto({
 
       {/* Pie de Página */}
       <footer className="max-w-2xl mx-auto w-full text-center pt-8 border-t border-white/10 relative z-10 text-[11px] font-mono text-neutral-400">
-        Pablo Bejas · Software Architecture & Development · pablobejas.vercel.app
+        Pablo Bejas · Software Architecture & Development · pablobejasdev.com.ar
       </footer>
     </main>
   );

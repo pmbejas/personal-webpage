@@ -13,6 +13,32 @@ const configuracionNext: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "pablobejas.vercel.app",
+          },
+        ],
+        destination: "https://pablobejasdev.com.ar/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [
+          {
+            type: "host",
+            value: "www.pablobejasdev.com.ar",
+          },
+        ],
+        destination: "https://pablobejasdev.com.ar/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {
