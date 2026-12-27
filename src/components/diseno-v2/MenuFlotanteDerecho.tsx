@@ -47,6 +47,9 @@ const SECCIONES_MENU: ElementoSeccion[] = [
   { identificador: "contacto", claveTraduccion: "contacto", icono: Mail },
 ];
 
+const SECCIONES_COMERCIALES = ["inicio", "servicios", "proyectos", "proceso", "stack", "faq", "contacto"]
+  .map(id => SECCIONES_MENU.find(seccion => seccion.identificador === id)!);
+
 const IDIOMAS = [
   { codigo: "es", etiqueta: "ES" },
   { codigo: "en", etiqueta: "EN" },
@@ -115,6 +118,8 @@ export function MenuFlotanteDerecho() {
   const traduccionesDock = useTranslations("menuDock");
   const router = useRouter();
   const pathname = usePathname();
+  const comercial = pathname === "/v2" || pathname.startsWith("/v2/");
+  const secciones = comercial ? SECCIONES_COMERCIALES : SECCIONES_MENU;
   const estaEnCotizador =
     pathname === "/cotizador" || pathname.endsWith("/cotizador");
   /* [MEJORA-VISUAL-02] Soporte completo del dock también en /proyectos */
@@ -149,12 +154,12 @@ export function MenuFlotanteDerecho() {
       // Detección de sección activa
       const posicionScroll = window.scrollY + window.innerHeight / 3;
 
-      for (let i = SECCIONES_MENU.length - 1; i >= 0; i--) {
-        const elemento = document.getElementById(SECCIONES_MENU[i].identificador);
+      for (let i = secciones.length - 1; i >= 0; i--) {
+        const elemento = document.getElementById(secciones[i].identificador);
         if (elemento) {
-          const distanciaTop = elemento.offsetTop;
+          const distanciaTop = comercial ? elemento.getBoundingClientRect().top + window.scrollY : elemento.offsetTop;
           if (posicionScroll >= distanciaTop) {
-            setSeccionActiva(SECCIONES_MENU[i].identificador);
+            setSeccionActiva(secciones[i].identificador);
             break;
           }
         }
@@ -165,7 +170,7 @@ export function MenuFlotanteDerecho() {
     manejarScroll();
 
     return () => window.removeEventListener("scroll", manejarScroll);
-  }, []);
+  }, [comercial, secciones, pathname]);
 
   // 3. Cerrar el panel de configuración al hacer clic fuera
   useEffect(() => {
@@ -189,7 +194,7 @@ export function MenuFlotanteDerecho() {
 
   // Cambiar idioma de la aplicación
   const cambiarIdioma = (nuevoIdioma: "es" | "en" | "pt") => {
-    router.replace(pathname, { locale: nuevoIdioma });
+    router.replace(comercial ? pathname + window.location.search + window.location.hash : pathname, { locale: nuevoIdioma });
   };
 
   // Cambiar paleta de color y propagar el evento
@@ -224,14 +229,14 @@ export function MenuFlotanteDerecho() {
         className="pointer-events-auto relative flex flex-row lg:flex-col items-center gap-0.5 sm:gap-1 px-1.5 py-1 sm:p-2 rounded-full bg-[#0c0a09]/90 backdrop-blur-2xl border border-white/10 shadow-[0_12px_40px_rgba(0,0,0,0.7)]"
       >
         {/* Enlaces de secciones con ScrollSpy y deslizamiento suave continuo */}
-        {SECCIONES_MENU.map((seccion) => {
+        {secciones.map((seccion) => {
           const Icono = seccion.icono;
           const estaActiva = estaEnProyectos
             ? seccion.identificador === "proyectos"
             : !estaEnCotizador && seccionActiva === seccion.identificador;
           const etiquetaTraducida = traduccionesDock(seccion.claveTraduccion);
           const destinoSeccion = estaFueraDeInicio
-            ? `/#${seccion.identificador}`
+            ? `${comercial ? "/v2" : "/"}#${seccion.identificador}`
             : `#${seccion.identificador}`;
           const contenidoEnlace = (
             <>
@@ -342,7 +347,14 @@ export function MenuFlotanteDerecho() {
 
         {/* Acceso Directo al Cotizador Online (/[locale]/cotizador) con el Efecto Spotlight Oficial del Tema Activo */}
         <Link
-          href="/cotizador"
+          href={comercial ? "/v2/cotizador" : "/cotizador"}
+          onClick={evento => {
+            if (comercial && estaEnCotizador) {
+              evento.preventDefault();
+              document.querySelector<HTMLElement>("#paso-comercial")?.focus();
+              window.scrollTo({ top: 0 });
+            }
+          }}
           className="group relative p-2 sm:p-2.5 lg:p-3 rounded-full transition-colors duration-200 flex items-center justify-center text-neutral-400 hover:text-white"
           aria-label={traduccionesDock("cotizador")}
         >

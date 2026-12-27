@@ -9,7 +9,7 @@ import {
   Calculator,
   Sparkles,
 } from "lucide-react";
-import { Link } from "@/i18n/routing";
+import { Link, usePathname } from "@/i18n/routing";
 import { construirUrlAbsolutaBackend } from "@/services/ServicioChatbot";
 import type { AccionUiChatbot } from "@/types/chatbot";
 
@@ -30,6 +30,7 @@ function formatearMontoArs(monto: number): string {
  * presupuesto PDF emitido (con precio aproximado o A convenir), acceso al cotizador o WhatsApp.
  */
 export function TarjetaPresupuestoGenerado({ accion }: PropiedadesTarjetaAccion) {
+  const ruta = usePathname();
   const traducciones = useTranslations("chatbot");
 
   if (accion.tipo === "presupuesto_generado") {
@@ -131,7 +132,7 @@ export function TarjetaPresupuestoGenerado({ accion }: PropiedadesTarjetaAccion)
   if (accion.tipo === "ir_cotizador") {
     return (
       <Link
-        href="/cotizador"
+        href={ruta === "/v2" || ruta.startsWith("/v2/") ? "/v2/cotizador" : "/cotizador"}
         className="mt-2 inline-flex items-center gap-2 rounded-xl border border-[rgb(var(--tema-acento-rgb)/0.4)] bg-[rgb(var(--tema-acento-rgb)/0.12)] px-3 py-2 text-xs font-semibold text-[rgb(var(--tema-acento-claro-rgb))] hover:bg-[rgb(var(--tema-acento-rgb)/0.2)] transition-colors"
       >
         <Calculator className="w-3.5 h-3.5 shrink-0" />

@@ -40,6 +40,16 @@ export function WidgetChatbotBracey() {
     reiniciarConversacion,
   } = useChatbotBracey();
 
+  useEffect(() => {
+    function abrirAsistente(evento: Event) {
+      if (!habilitado) return;
+      evento.preventDefault();
+      if (!abierto) alternar();
+    }
+    window.addEventListener("abrir-bracey", abrirAsistente);
+    return () => window.removeEventListener("abrir-bracey", abrirAsistente);
+  }, [abierto, habilitado, alternar]);
+
   const [textoEntrada, setTextoEntrada] = useState<string>("");
   const finMensajesRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);

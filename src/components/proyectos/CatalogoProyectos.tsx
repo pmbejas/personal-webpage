@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { FolderGit2 } from "lucide-react";
@@ -8,13 +9,21 @@ import { servicioProyectos } from "@/services/ServicioProyectos";
 import { BarraFiltrosProyectos } from "./BarraFiltrosProyectos";
 import { TarjetaProyecto } from "./TarjetaProyecto";
 
+const SOLUCIONES: Record<string, string> = {
+  "proyecto-soluciones-proyectables": "catalogo",
+  "proyecto-sistema-turnos": "turnos",
+  "proyecto-nuven-tech": "institucional",
+  "proyecto-camara-federal-tucuman": "institucional",
+};
+
 /**
  * Catálogo completo de proyectos: barra de filtros por categoría y cuadrícula
  * limpia y moderna de tarjetas (Estilo V2) reactivas al tema activo.
  */
-export function CatalogoProyectos() {
+export function CatalogoProyectos({ filtro }: { filtro?: CategoriaFiltroProyecto }) {
+  const router = useRouter();
   const [categoriaSeleccionada, setCategoriaSeleccionada] =
-    useState<CategoriaFiltroProyecto>("todos");
+    useState<CategoriaFiltroProyecto>(filtro ?? "todos");
   const traducciones = useTranslations("proyectos");
 
   const conteoPorCategoria = useMemo(() => {
@@ -40,7 +49,10 @@ export function CatalogoProyectos() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
         <BarraFiltrosProyectos
           categoriaActiva={categoriaSeleccionada}
-          alSeleccionarCategoria={setCategoriaSeleccionada}
+          alSeleccionarCategoria={categoria => {
+            setCategoriaSeleccionada(categoria);
+            if (filtro) router.replace("?categoria=" + categoria, { scroll: false });
+          }}
           conteoPorCategoria={conteoPorCategoria}
         />
       </div>
@@ -54,6 +66,7 @@ export function CatalogoProyectos() {
                 key={proyecto.identificador}
                 proyecto={proyecto}
                 indice={indice}
+                solucion={filtro ? SOLUCIONES[proyecto.identificador] ?? "sistema" : undefined}
               />
             ))}
           </div>

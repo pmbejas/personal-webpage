@@ -1,3 +1,4 @@
+import type { EstimacionRequest, EstimacionResponse } from "@/types/Catalogo";
 import {
   CalculoPrecioPromocional,
   CatalogoPublicoResponse,
@@ -65,6 +66,7 @@ async function parsearRespuestaApiSegura<T>(
     if (typeof cuerpo.exito === "boolean") {
       return {
         exito: cuerpo.exito && respuesta.ok,
+        conflicto: respuesta.status === 409,
         datos: (cuerpo.datos ?? null) as T | null,
         mensaje: cuerpo.mensaje ?? (respuesta.ok ? null : mensajeErrorPorDefecto),
         errores: cuerpo.errores ?? null,
@@ -202,6 +204,21 @@ export class ServicioCatalogo implements IServicioCatalogo {
       textoBanner: promocion.textoBanner,
       promocionAplicada: promocion,
     };
+  }
+
+  async estimar(seleccion: EstimacionRequest, signal: AbortSignal) {
+    try {
+      const respuesta = await fetch(obtenerUrlBaseApi() + "/api/public/presupuestos/estimar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(seleccion),
+        cache: "no-store",
+        signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+      });
+      return await parsearRespuestaApiSegura<EstimacionResponse>(respuesta, "No se pudo estimar.");
+    } catch {
+      return { exito: false, datos: null, mensaje: "No se pudo estimar.", errores: null };
+    }
   }
 
   async crearPresupuestoFormal(

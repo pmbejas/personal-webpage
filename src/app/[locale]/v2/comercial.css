@@ -1,0 +1,154 @@
+.comercial {
+  --acento: rgb(var(--tema-acento-claro-rgb));
+  --borde: #c4dcff24;
+  --suave: #b5c2d4;
+  --panel: linear-gradient(120deg, #111923ed, #0b1018ef);
+}
+.comercial section { scroll-margin-top: 110px }
+.comercial .portada-comercial {
+  max-width: 1700px;
+  margin: auto;
+  padding: 0 2.4vw;
+  display: grid;
+  grid-template-columns: minmax(325px, 26vw) minmax(0, 1fr);
+  gap: 3.5vw;
+}
+.comercial .perfil {
+  position: sticky;
+  top: 26px;
+  align-self: start;
+  margin-top: 26px;
+  height: calc(100svh - 52px);
+  max-height: 1010px;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 28px;
+  padding: clamp(20px, 2vw, 35px);
+  background: #0a0e15;
+}
+.comercial .perfil::before, .comercial .perfil::after {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+}
+.comercial .perfil::before {
+  background: url("/imagenes/pablo.png") no-repeat 51% 60%/auto min(103%,775px);
+  filter: grayscale(1); opacity: .93; bottom: 17%;
+}
+.comercial .perfil::after {
+  background: linear-gradient(180deg,#06121d69,transparent 24%,#06101a0f 40%,#0a0e15cf 56%,#0a0e15 71%);
+}
+.comercial .perfil p, .comercial .caso p, .cotizacion-comercial p {
+  font-size: 14px; line-height: 1.65; color: var(--suave);
+}
+.comercial .estado {
+  align-self: start; border-radius: 24px; background: #090e15bd; border: 1px solid var(--borde);
+  padding: 8px 13px; font-size: 12px; margin-block: 8px;
+}
+.comercial .estado::before { content: "●"; color: #59eda8; margin-right: 8px }
+.comercial .presentacion {
+  position: relative; display: flex; flex-direction: column; justify-content: center;
+  min-height: clamp(369px,29vw,504px); padding: 42px 0 46px; isolation: isolate;
+}
+.comercial .rotulo, .comercial .perfil .rotulo {
+  font: 600 12px/1.6 monospace; color: var(--acento); text-transform: uppercase; letter-spacing: .1em;
+}
+.comercial .presentacion h1 {
+  font-size: clamp(38px,4.1vw,73px); line-height: 1.085; letter-spacing: -.043em;
+  margin-top: 16px; font-weight: 800; max-width: 80%;
+}
+.comercial .presentacion h1 span, .comercial .enlace, .cotizacion-comercial b { color: var(--acento) }
+.comercial .oferta { max-width: min(54ch, 75%); margin: 20px 0 26px; color: #c4cfde; line-height: 1.65 }
+.comercial .cubo-secundario { position: absolute; right: -3%; top: 19%; transform: scale(.65); z-index: -1 }
+.comercial .acciones, .comercial .fila, .comercial .primaria, .comercial .secundaria, .comercial .enlace {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 14px; font-weight: 600;
+}
+.comercial .fila { justify-content: space-between; margin: 6px 0 22px }
+.comercial .fila h2, .cotizacion-comercial h2 {
+  font-size: clamp(24px,2.25vw,38px); line-height: 1.16; font-weight: 750; letter-spacing: -.035em;
+}
+.comercial .primaria, .comercial .secundaria {
+  border: 1px solid var(--borde); border-radius: 13px; padding: 13px 19px; justify-content: center;
+}
+.comercial .primaria { background: var(--acento); color: #040b13; font-weight: 750 }
+.comercial .secundaria { background: #111927 }
+.comercial .primaria:hover, .comercial .secundaria:hover, .comercial .enlace:hover { filter: brightness(1.2) }
+.comercial button:disabled { opacity: .55; cursor: wait }
+.comercial .necesidades { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px }
+.comercial .tarjeta, .comercial .caso, .comercial .opcion, .comercial .llamada {
+  position: relative; display: flex; text-align: left; gap: 9px; border-radius: 19px;
+  border: 1px solid var(--borde); background: var(--panel); padding: clamp(17px,1.6vw,28px);
+  transition: border-color .2s, background-color .2s;
+}
+.comercial .tarjeta, .comercial .caso { flex-direction: column }
+.comercial .caso { overflow: hidden; padding: 0; gap: 0 }
+.comercial .caso img { aspect-ratio: 1.92; width: 100%; object-fit: cover; object-position: top }
+.comercial .tarjeta:hover, .comercial .opcion:hover, .comercial .opcion:has(:checked) { border-color: var(--acento) }
+.comercial .simbolo {
+  color: var(--acento); display: grid; place-items: center; height: 45px; width: 45px;
+  background: rgb(var(--tema-acento-rgb) / .13); border-radius: 13px;
+}
+.comercial .flecha { position: absolute; top: 20px; right: 20px; color: var(--suave) }
+.comercial .tarjeta strong { margin-top: 6px; font-size: clamp(17px,1.32vw,23px); line-height: 1.3 }
+.comercial .tarjeta span:last-child, .comercial .opcion small {
+  display: block; font-size: 14px; color: var(--suave); line-height: 1.5; font-weight: 400;
+}
+.comercial .llamada { margin: 44px 0; background: linear-gradient(120deg,rgb(var(--tema-acento-rgb)/.15),#0b1018) }
+.cotizacion-comercial { max-width: 1280px; margin: auto; padding: 36px 4% 44px }
+.cotizacion-comercial ol { display: flex; gap: 16px; margin: 26px 0 40px; color: var(--suave) }
+.cotizacion-comercial li { flex: 1; padding-bottom: 12px; border-bottom: 2px solid var(--borde); font-size: 14px }
+.cotizacion-comercial li[aria-current] { color: var(--acento); border-color: currentColor }
+.cotizacion-comercial h1 { font-size: clamp(30px,3vw,44px); font-weight: 800; letter-spacing: -.045em; margin-bottom: 24px; line-height: 1.15 }
+.cotizacion-comercial .columnas { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,33%); gap: 4%; align-items: start }
+.cotizacion-comercial .necesidades { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.cotizacion-comercial .opcion { align-items: center; cursor: pointer; gap: 16px }
+.cotizacion-comercial .opcion span { flex: 1 }
+.cotizacion-comercial .opcion b { text-align: right }
+.cotizacion-comercial label { font-size: 15px }
+.cotizacion-comercial input:not([type=checkbox],[hidden]), .cotizacion-comercial textarea {
+  display: block; width: 100%; background: #101824; padding: 12px; margin-top: 6px;
+  border: 1px solid var(--borde); border-radius: 10px; font-size: 16px;
+}
+.cotizacion-comercial input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--acento) }
+.cotizacion-comercial .resumen-comercial {
+  display: grid; gap: 14px; position: sticky; top: 24px;
+  background: radial-gradient(ellipse at 10% 0,rgb(var(--tema-acento-rgb)/.16),transparent 55%),#0d131c;
+  padding: clamp(20px,2vw,32px); border: 1px solid var(--borde); border-radius: 24px;
+}
+.cotizacion-comercial .total { font-size: clamp(22px,2vw,34px); color: var(--acento); letter-spacing: -.04em }
+.cotizacion-comercial summary { cursor: pointer; margin-bottom: 10px }
+.cotizacion-comercial .orientacion { padding-top: 68px }
+@media (max-width: 1250px) {
+  .comercial .cubo-secundario { transform: scale(.46); right: -7% }
+  .comercial .necesidades { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 1023px) {
+  .comercial .portada-comercial { display: flex; flex-direction: column; padding: 76px 5% 0 }
+  .comercial .perfil { position: relative; order: 2; top: 0; height: auto; min-height: 0; width: 100% }
+  .comercial .perfil::before, .comercial .cubo-secundario { display: none }
+  .comercial .presentacion { padding: 14px 0 40px }
+  .comercial .presentacion h1, .comercial .oferta { max-width: none }
+  .cotizacion-comercial { padding-top: 100px }
+  .cotizacion-comercial .columnas { grid-template-columns: 1fr; gap: 22px }
+  .cotizacion-comercial .orientacion { display: none }
+  .cotizacion-comercial .resumen-comercial { position: static }
+}
+@media (max-width: 600px) {
+  .comercial .necesidades { grid-template-columns: 1fr; gap: 10px }
+  .comercial .tarjeta { display: grid; grid-template-columns: 45px 1fr; column-gap: 12px; row-gap: 4px; padding: 16px }
+  .comercial .tarjeta strong { margin-top: 0; padding-right: 20px }
+  .comercial .simbolo { grid-row: span 2 }
+  .comercial .presentacion h1 { font-size: clamp(36px,10vw,48px) }
+  .comercial .presentacion .acciones > * { width: 100% }
+  .cotizacion-comercial ol { gap: 5px; margin-bottom: 24px }
+  .cotizacion-comercial li { font-size: 12px; overflow-wrap: anywhere }
+  .cotizacion-comercial .opcion { flex-wrap: wrap; gap: 10px }
+  .cotizacion-comercial .opcion b { width: 100%; text-align: left }
+}
+@media (max-width: 365px) {
+  .comercial nav.pointer-events-auto { gap: 0; padding-inline: 2px }
+  .comercial nav.pointer-events-auto > a { padding-inline: 6px }
+}

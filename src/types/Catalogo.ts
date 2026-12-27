@@ -2,6 +2,7 @@
  * Envoltorio estándar de respuesta emitido por el Backend API Core (.NET 10 LTS).
  */
 export interface RespuestaApi<T> {
+  conflicto?: boolean;
   exito: boolean;
   datos: T | null;
   mensaje: string | null;
@@ -103,6 +104,8 @@ export interface CalculoPrecioPromocional {
  * DTO de entrada para formalizar y crear un presupuesto en el Backend (POST /api/public/presupuestos).
  */
 export interface CrearPresupuestoRequest {
+  solicitudId?: string;
+  revision?: string;
   nombreCompleto: string;
   email: string;
   telefonoWhatsApp: string;
@@ -186,4 +189,17 @@ export interface ValidarCuponResponse {
   valorDescuento: number;
   montoDescuento: number;
   totalConDescuento: number;
+}
+
+export type EstimacionRequest = Pick<CrearPresupuestoRequest,
+  "servicioBaseId" | "cantidadSeccionesExtra" | "adicionalesIds" | "codigoPromocion">;
+
+export interface EstimacionResponse {
+  revision: string;
+  total: number;
+  sena: number;
+  descuento: number;
+  promocion: string | null;
+  dias: number;
+  validez: number;
 }

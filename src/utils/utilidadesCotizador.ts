@@ -89,6 +89,22 @@ const TRADUCCIONES_CATALOGO_POR_IDIOMA: Record<
       nombre: "Advanced Technical SEO & Microdata",
       descripcion: "OpenGraph, Twitter Cards, and Schema.org structured metadata setup.",
     },
+    "mercado-pago": {
+      nombre: "Online payments with Mercado Pago",
+      descripcion: "Accept card payments and bank transfers.",
+    },
+    "gestion-dominio-dns-correos": {
+      nombre: "Domain, DNS and email setup",
+      descripcion: "Technical setup of domain and mail services.",
+    },
+    "venta-online": {
+      nombre: "Shopping cart and orders",
+      descripcion: "Online store with order management.",
+    },
+    "catalogo-modo-vidriera": {
+      nombre: "Product catalog",
+      descripcion: "Products by category with direct enquiries.",
+    },
     "mantenimiento-mensual": {
       nombre: "Monthly Support, Updates & Backups",
       descripcion: "Continuous uptime monitoring, security patches, and database backups.",
@@ -157,6 +173,22 @@ const TRADUCCIONES_CATALOGO_POR_IDIOMA: Record<
     "seo-tecnico-avanzado": {
       nombre: "Otimização de SEO Técnico e Microdados",
       descripcion: "Configuração de OpenGraph, Twitter Cards e dados estruturados Schema.org.",
+    },
+    "mercado-pago": {
+      nombre: "Pagamentos com Mercado Pago",
+      descripcion: "Receba pagamentos por cartão e transferência.",
+    },
+    "gestion-dominio-dns-correos": {
+      nombre: "Configuração de domínio, DNS e e-mail",
+      descripcion: "Configuração técnica do domínio e dos serviços de e-mail.",
+    },
+    "venta-online": {
+      nombre: "Carrinho e pedidos",
+      descripcion: "Loja virtual com gestão de pedidos.",
+    },
+    "catalogo-modo-vidriera": {
+      nombre: "Catálogo de produtos",
+      descripcion: "Produtos por categoria com consultas diretas.",
     },
     "mantenimiento-mensual": {
       nombre: "Suporte, Atualizações e Backup Mensal",

@@ -10,7 +10,7 @@ import { WordmarkLogo } from "@/components/layout/WordmarkLogo";
 /**
  * [MEJORA-VISUAL-02] Encabezado de la página de proyectos alineado al lenguaje visual V2.
  */
-export function EncabezadoPaginaProyectos() {
+export function EncabezadoPaginaProyectos({ inicio = "/" }: { inicio?: string }) {
   const traducciones = useTranslations("proyectos");
 
   return (
@@ -19,7 +19,7 @@ export function EncabezadoPaginaProyectos() {
         {/* Marca y retorno al inicio */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/10">
           <Link
-            href="/"
+            href={inicio}
             className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-rgb))] rounded-xl"
           >
             <div className="h-9 w-auto">
@@ -29,7 +29,7 @@ export function EncabezadoPaginaProyectos() {
           </Link>
 
           <Link
-            href="/"
+            href={inicio}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[rgb(var(--tema-acento-rgb)/0.45)] text-xs font-mono font-semibold text-neutral-200 hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-rgb))]"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-[rgb(var(--tema-acento-claro-rgb))]" />

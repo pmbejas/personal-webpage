@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "@/i18n/routing";
 import React from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -10,6 +11,7 @@ import { ElementoProyecto } from "@/types/Proyecto";
 export interface PropiedadesTarjetaProyecto {
   proyecto: ElementoProyecto;
   indice?: number;
+  solucion?: string;
 }
 
 /**
@@ -20,9 +22,11 @@ export interface PropiedadesTarjetaProyecto {
 export function TarjetaProyecto({
   proyecto,
   indice = 0,
+  solucion,
 }: PropiedadesTarjetaProyecto) {
   const traducciones = useTranslations("proyectos");
 
+  const comercial = useTranslations("comercial");
   const titulo = traducciones(`${proyecto.claveTraduccion}.titulo`);
   const descripcion = traducciones(`${proyecto.claveTraduccion}.descripcion`);
   const categoria = traducciones(`filtros.${proyecto.categoria}`);
@@ -102,6 +106,13 @@ export function TarjetaProyecto({
             <span className="text-xs text-neutral-500 font-mono">
               {traducciones("proyectoPrivado")}
             </span>
+          )}
+
+          {solucion && (
+            <Link className="text-xs text-[rgb(var(--tema-acento-claro-rgb))] hover:underline"
+              href={"/v2/cotizador?solucion=" + solucion}>
+              {comercial("similar")} →
+            </Link>
           )}
 
           {tieneRepositorio && (

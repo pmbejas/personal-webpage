@@ -2,6 +2,8 @@ import {
   CalculoPrecioPromocional,
   CatalogoPublicoResponse,
   CrearPresupuestoRequest,
+  EstimacionRequest,
+  EstimacionResponse,
   CrearPresupuestoResponse,
   PromocionVigenteResponse,
   RespuestaApi,
@@ -19,6 +21,8 @@ export interface OpcionesConsultaCatalogo {
  * promociones vigentes, cupones y formalización de presupuestos.
  */
 export interface IServicioCatalogo {
+  estimar(seleccion: EstimacionRequest, signal: AbortSignal): Promise<RespuestaApi<EstimacionResponse>>;
+
   /**
    * Obtiene el catálogo completo directamente desde el Backend en vivo sin recurrir
    * a precios estáticos locales. Retorna null si el servidor no responde a tiempo o falla.
