@@ -70,12 +70,19 @@ export function TarjetaServicioCotizador({
           alSeleccionar(servicio.id);
         }
       }}
-      className={`group relative rounded-2xl p-4 sm:p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-rgb))] ${
+      className={`group relative rounded-2xl p-4 sm:p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-claro-rgb))] ${
         estaSeleccionado
-          ? "bg-[rgb(var(--tema-acento-rgb)/0.16)] border-[rgb(var(--tema-acento-rgb))] shadow-[0_0_32px_rgb(var(--tema-acento-rgb)/0.32)]"
-          : "bg-[#0c0a09]/90 border-white/10 hover:border-[rgb(var(--tema-acento-rgb)/0.5)] hover:bg-white/[0.04]"
+          ? "bg-gradient-to-br from-[rgb(var(--tema-acento-claro-rgb)/0.34)] via-[rgb(var(--tema-acento-rgb)/0.22)] to-[#0f294a]/95 border-2 border-[rgb(var(--tema-acento-claro-rgb))] ring-2 ring-[rgb(var(--tema-acento-claro-rgb)/0.4)] shadow-[0_0_46px_rgb(var(--tema-acento-rgb)/0.58),0_0_18px_rgb(var(--tema-acento-claro-rgb)/0.35),inset_0_1px_26px_rgb(var(--tema-acento-claro-rgb)/0.26)] scale-[1.01]"
+          : "bg-gradient-to-br from-sky-400/[0.17] via-[rgb(var(--tema-acento-rgb)/0.11)] to-[#0d1f38]/95 border border-[rgb(var(--tema-acento-claro-rgb)/0.32)] shadow-[0_12px_30px_rgba(2,12,27,0.6),inset_0_1px_0_rgba(255,255,255,0.12)] hover:from-[rgb(var(--tema-acento-claro-rgb)/0.25)] hover:via-[rgb(var(--tema-acento-rgb)/0.16)] hover:border-[rgb(var(--tema-acento-claro-rgb)/0.6)] hover:shadow-[0_14px_34px_rgba(2,12,27,0.7),0_0_24px_rgb(var(--tema-acento-rgb)/0.25)]"
       }`}
     >
+      {/* Línea luminosa superior intensa en la card seleccionada */}
+      {estaSeleccionado && (
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[rgb(var(--tema-acento-claro-rgb))] to-transparent"
+          aria-hidden="true"
+        />
+      )}
       {/* 1. Banner Cruzado (Ribbon) si tiene precio > 0 y promoción activa */}
       {!esPrecioAConvenir &&
         calculoPrecio.tienePromocion &&
@@ -123,7 +130,7 @@ export function TarjetaServicioCotizador({
 
         <p
           title={resumenCorto}
-          className="mt-1.5 text-xs text-neutral-400 leading-snug line-clamp-2"
+          className="mt-1.5 text-xs text-neutral-200/90 leading-snug line-clamp-2"
         >
           {resumenCorto}
         </p>
@@ -203,7 +210,7 @@ export function TarjetaServicioCotizador({
             evento.stopPropagation();
             alVerDetalle(servicio);
           }}
-          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-[rgb(var(--tema-acento-rgb)/0.18)] text-neutral-200 hover:text-[rgb(var(--tema-acento-claro-rgb))] border border-white/10 hover:border-[rgb(var(--tema-acento-rgb)/0.45)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-rgb))]"
+          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-black/25 hover:bg-[rgb(var(--tema-acento-rgb)/0.25)] text-neutral-100 hover:text-white border border-[rgb(var(--tema-acento-claro-rgb)/0.3)] hover:border-[rgb(var(--tema-acento-claro-rgb)/0.7)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-claro-rgb))]"
         >
           <Eye className="w-3.5 h-3.5 text-[rgb(var(--tema-acento-claro-rgb))]" />
           <span>{traducciones("verMas")}</span>

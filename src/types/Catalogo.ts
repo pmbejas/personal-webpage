@@ -148,6 +148,7 @@ export interface CrearPresupuestoResponse {
   promocionAplicada: string | null;
   totalPresupuestado: number;
   montoSenaSugerida: number;
+  abonoMensualOpcional?: number;
   tiempoEntregaDias: number;
   urlDescargaPdf: string;
   enlacesWhatsApp: EnlacesPresupuestoWhatsAppResponse;
@@ -172,6 +173,7 @@ export interface ValidacionPresupuestoResponse {
   moneda: string;
   totalPresupuestado: number;
   montoSenaSugerida: number;
+  abonoMensualOpcional?: number;
   urlDescargaPdf: string;
   urlWhatsApp: string;
   mensaje: string;
@@ -202,4 +204,5 @@ export interface EstimacionResponse {
   promocion: string | null;
   dias: number;
   validez: number;
+  abonoMensual?: number;
 }

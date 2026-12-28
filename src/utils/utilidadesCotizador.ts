@@ -68,71 +68,143 @@ const TRADUCCIONES_CATALOGO_POR_IDIOMA: Record<
     },
     "diseno-ux": {
       nombre: "Design & User Experience",
-      descripcion: "Visual customization, interactive effects, and brand identity.",
+      descripcion: "Visual variants, advanced animations, and additional languages.",
     },
     funcionalidades: {
       nombre: "Features & Modules",
-      descripcion: "Interactive tools to empower your platform.",
+      descripcion: "Interactive modules, advanced search, and quote rules.",
+    },
+    "comercio-electronico": {
+      nombre: "E-commerce",
+      descripcion: "Payment gateway, stock & variants, shipping, coupons, and product loading.",
+    },
+    "reservas-turnos": {
+      nombre: "Bookings & Appointment Management",
+      descripcion: "Online booking deposits, multi-staff calendars, and automated reminders.",
     },
     integraciones: {
       nombre: "Integrations & Communication",
-      descripcion: "Connectivity with messaging channels and external services.",
+      descripcion: "Contextual messaging, automated emails, and CRM connectivity.",
+    },
+    "ia-automatizacion": {
+      nombre: "Artificial Intelligence & Automation",
+      descripcion: "Conversational AI assistants trained on your business information.",
+    },
+    "seo-analitica": {
+      nombre: "SEO, Marketing & Analytics",
+      descripcion: "Technical search engine positioning and conversion tracking.",
     },
     infraestructura: {
-      nombre: "Infrastructure & Support",
-      descripcion: "Technical optimization, speed, and ongoing maintenance.",
+      nombre: "Infrastructure & Maintenance",
+      descripcion: "Domain, corporate emails, and ongoing monthly support retainers.",
     },
     "tema-personalizado": {
-      nombre: "Custom Neon Theme & Dark Mode",
-      descripcion: "Adaptive color palette with neon accents and visual theme switcher.",
+      nombre: "Dark & Light Mode",
+      descripcion: "Two visual variants with theme switcher and saved user preference.",
     },
     "animaciones-framer": {
-      nombre: "Micro-interactions & Fluid Animations",
-      descripcion: "Modern scroll and interaction visual effects powered by Framer Motion.",
+      nombre: "Micro-interactions & Advanced Animations",
+      descripcion: "Up to three tailored animations, fluid transitions, and custom visual effects.",
+    },
+    "sitio-segundo-idioma": {
+      nombre: "Website in a Second Language",
+      descripcion: "Language switcher and adaptation of up to six pages (translations provided by client).",
     },
     "blog-autoadministrable": {
-      nombre: "Self-Managed Blog / News Module",
-      descripcion: "Dynamic section to publish articles and corporate updates.",
+      nombre: "Blog & News",
+      descripcion: "Management of articles, categories, images, and publications.",
     },
     "sistema-citas": {
-      nombre: "Assisted Appointment & Booking System",
-      descripcion: "Meeting request calendar with automated reminders.",
+      nombre: "Appointment Booking Calendar",
+      descripcion: "Calendar, availability setup, bookings, and automated confirmations.",
     },
     "cotizador-interactivo": {
-      nombre: "Dynamic Interactive Quote Builder",
-      descripcion: "Interactive budget calculator with on-demand PDF generation.",
-    },
-    "whatsapp-automatizado": {
-      nombre: "Direct WhatsApp with Prefilled Messages",
-      descripcion: "Floating action buttons with universal wa.me links and user context.",
-    },
-    "email-transaccional-resend": {
-      nombre: "Transactional Emails with Resend & PDF Attachments",
-      descripcion: "Automated email notifications with formal quotes and confirmations.",
-    },
-    "seo-tecnico-avanzado": {
-      nombre: "Advanced Technical SEO & Microdata",
-      descripcion: "OpenGraph, Twitter Cards, and Schema.org structured metadata setup.",
-    },
-    "mercado-pago": {
-      nombre: "Online payments with Mercado Pago",
-      descripcion: "Accept card payments and bank transfers.",
-    },
-    "gestion-dominio-dns-correos": {
-      nombre: "Domain, DNS and email setup",
-      descripcion: "Technical setup of domain and mail services.",
-    },
-    "venta-online": {
-      nombre: "Shopping cart and orders",
-      descripcion: "Online store with order management.",
+      nombre: "Interactive Quote Builder with PDF",
+      descripcion: "Custom calculator, rate management, and automated PDF document generation.",
     },
     "catalogo-modo-vidriera": {
-      nombre: "Product catalog",
-      descripcion: "Products by category with direct enquiries.",
+      nombre: "Digital Catalog without Cart",
+      descripcion: "Product cards, categories, photo management, and direct commercial inquiries.",
+    },
+    "venta-online": {
+      nombre: "Store with Cart & Orders",
+      descripcion: "Self-managed catalog, shopping cart, and order management.",
+    },
+    "buscador-filtros-avanzados": {
+      nombre: "Advanced Search & Filters",
+      descripcion: "Text search combined with up to three product or service attributes.",
+    },
+    "reglas-avanzadas-cotizacion": {
+      nombre: "Advanced Quoting Rules",
+      descripcion: "Up to three extra calculation conditions by quantity, zone, or category.",
+    },
+    "mercado-pago": {
+      nombre: "Mercado Pago Integration",
+      descripcion: "Online payments, automatic confirmation, and order status updates.",
+    },
+    "gestion-stock-variantes": {
+      nombre: "Stock & Variants Management",
+      descripcion: "Inventory control by size, color, or presentation in a single warehouse.",
+    },
+    "gestion-envios": {
+      nombre: "Shipping Management",
+      descripcion: "Setup of up to ten delivery zones, rates, and store pickup.",
+    },
+    "cupones-promocionales": {
+      nombre: "Promotional Coupons & Codes",
+      descripcion: "Discount creation with expiration dates and usage limits.",
+    },
+    "carga-productos-adicionales": {
+      nombre: "Additional Product Upload",
+      descripcion: "Bulk upload of up to 25 products from a structured spreadsheet.",
+    },
+    "cobro-senas-online": {
+      nombre: "Online Booking Deposits",
+      descripcion: "Mercado Pago integration to confirm appointments via upfront deposits.",
+    },
+    "gestion-multiples-profesionales": {
+      nombre: "Multi-Professional Management",
+      descripcion: "Up to three additional calendars with independent hours and availability.",
+    },
+    "recordatorios-automaticos": {
+      nombre: "Automated Reminders",
+      descripcion: "Scheduled email reminders with direct cancellation link.",
+    },
+    "whatsapp-automatizado": {
+      nombre: "WhatsApp with Custom Messages",
+      descripcion: "Contextual messages per product, service, or section with routing to multiple numbers.",
+    },
+    "email-transaccional-resend": {
+      nombre: "Automated Emails & Documents",
+      descripcion: "Custom sender setup, up to two additional templates, and document delivery.",
+    },
+    "integracion-crm": {
+      nombre: "CRM Integration",
+      descripcion: "Automatic lead registration into a CRM with available API.",
+    },
+    "asistente-virtual-ia": {
+      nombre: "AI Virtual Assistant",
+      descripcion: "Integrated chat trained on business info, up to 30 reference answers, and sales handoff (AI API consumption billed separately).",
+    },
+    "seo-tecnico-avanzado": {
+      nombre: "Advanced Technical SEO",
+      descripcion: "Structured data, Google Search Console setup, and indexing review.",
+    },
+    "google-analytics-conversiones": {
+      nombre: "Google Analytics & Conversions",
+      descripcion: "Traffic measurement setup and up to four commercial conversion events.",
+    },
+    "gestion-dominio-dns-correos": {
+      nombre: "Domain, DNS & Corporate Emails",
+      descripcion: "Setup of one domain, SSL certificate, and up to three corporate mailboxes.",
     },
     "mantenimiento-mensual": {
-      nombre: "Monthly Support, Updates & Backups",
-      descripcion: "Continuous uptime monitoring, security patches, and database backups.",
+      nombre: "Essential Maintenance",
+      descripcion: "Monitoring, updates, monthly backup, and up to one hour of minor adjustments.",
+    },
+    "mantenimiento-operativo": {
+      nombre: "Operational Maintenance",
+      descripcion: "Operations monitoring, daily backup, error tracking, and up to two hours of monthly adjustments.",
     },
   },
   pt: {
@@ -177,72 +249,144 @@ const TRADUCCIONES_CATALOGO_POR_IDIOMA: Record<
         "<p>Desenvolvimento de soluções de software personalizadas para digitalizar processos, centralizar informações, automatizar tarefas e melhorar a gestão operacional.</p><p><strong>Pode incluir:</strong></p><ul><li>Administração de usuários.</li><li>Perfis e permissões.</li><li>Gestão de clientes.</li><li>Controle de estoque.</li><li>Gestão de vendas.</li><li>Contas correntes.</li><li>Relatórios e estatísticas.</li><li>Integrações externas.</li><li>Automação de processos.</li><li>Painéis administrativos.</li></ul>",
     },
     "diseno-ux": {
-      nombre: "Design & Experiência do Usuário",
-      descripcion: "Personalização visual, efeitos e identidade de marca.",
+      nombre: "Design e Experiência do Usuário",
+      descripcion: "Variantes visuais, animações avançadas e idiomas adicionais.",
     },
     funcionalidades: {
-      nombre: "Funcionalidades & Módulos",
-      descripcion: "Ferramentas interativas para potencializar sua plataforma.",
+      nombre: "Funcionalidades e Módulos",
+      descripcion: "Módulos interativos, busca avançada e regras de cotação.",
+    },
+    "comercio-electronico": {
+      nombre: "Comércio Eletrônico",
+      descripcion: "Pagamentos, estoque e variações, fretes, cupons e carga de catálogo.",
+    },
+    "reservas-turnos": {
+      nombre: "Reservas e Gestão de Agendamentos",
+      descripcion: "Cobrança de sinal, múltiplas agendas profissionais e lembretes.",
     },
     integraciones: {
-      nombre: "Integrações & Comunicação",
-      descripcion: "Conectividade com canais de mensagens e serviços externos.",
+      nombre: "Integrações e Comunicação",
+      descripcion: "Mensagens contextuais, e-mails automáticos e conexão com CRM.",
+    },
+    "ia-automatizacion": {
+      nombre: "Inteligência Artificial e Automação",
+      descripcion: "Assistentes virtuais treinados com informações do seu negócio.",
+    },
+    "seo-analitica": {
+      nombre: "SEO, Marketing e Analítica",
+      descripcion: "Posicionamento técnico em buscadores e medição de conversões.",
     },
     infraestructura: {
-      nombre: "Infraestrutura & Suporte",
-      descripcion: "Otimização técnica, velocidade e manutenção contínua.",
+      nombre: "Infraestrutura e Manutenção",
+      descripcion: "Domínio, e-mails corporativos e planos mensais de suporte contínuo.",
     },
     "tema-personalizado": {
-      nombre: "Tema Neon Personalizado e Modo Escuro",
-      descripcion: "Paleta de cores adaptativa com destaques neon e seletor visual.",
+      nombre: "Modo escuro e claro",
+      descripcion: "Duas variantes visuais com seletor e armazenamento de preferências.",
     },
     "animaciones-framer": {
-      nombre: "Microinterações e Animações Fluidas",
-      descripcion: "Efeitos visuais modernos ao rolar a página (Framer Motion).",
+      nombre: "Microinterações e animações avançadas",
+      descripcion: "Até três animações específicas, transições e efeitos personalizados.",
+    },
+    "sitio-segundo-idioma": {
+      nombre: "Site em um segundo idioma",
+      descripcion: "Seletor de idioma e adaptação de até seis páginas, com traduções fornecidas pelo cliente.",
     },
     "blog-autoadministrable": {
-      nombre: "Módulo de Blog / Notícias Autogerenciável",
-      descripcion: "Seção dinâmica para publicar artigos e novidades corporativas.",
+      nombre: "Blog e novidades",
+      descripcion: "Administração de artigos, categorias, imagens e publicações.",
     },
     "sistema-citas": {
-      nombre: "Agenda e Gestão de Reuniões Assistidas",
-      descripcion: "Calendário de solicitação de reuniões com lembretes automáticos.",
+      nombre: "Agenda e reserva de horários",
+      descripcion: "Calendário, disponibilidade, reservas e confirmações automáticas.",
     },
     "cotizador-interactivo": {
-      nombre: "Orçador Interativo Dinâmico",
-      descripcion: "Calculadora interativa de orçamentos com geração de PDF.",
-    },
-    "whatsapp-automatizado": {
-      nombre: "WhatsApp Direto com Mensagens Pré-formatadas",
-      descripcion: "Botões flutuantes com link universal (wa.me) e contexto do usuário.",
-    },
-    "email-transaccional-resend": {
-      nombre: "E-mails Transacionais com Resend e Anexos PDF",
-      descripcion: "Notificações automáticas por e-mail com cotações e confirmações.",
-    },
-    "seo-tecnico-avanzado": {
-      nombre: "Otimização de SEO Técnico e Microdados",
-      descripcion: "Configuração de OpenGraph, Twitter Cards e dados estruturados Schema.org.",
-    },
-    "mercado-pago": {
-      nombre: "Pagamentos com Mercado Pago",
-      descripcion: "Receba pagamentos por cartão e transferência.",
-    },
-    "gestion-dominio-dns-correos": {
-      nombre: "Configuração de domínio, DNS e e-mail",
-      descripcion: "Configuração técnica do domínio e dos serviços de e-mail.",
-    },
-    "venta-online": {
-      nombre: "Carrinho e pedidos",
-      descripcion: "Loja virtual com gestão de pedidos.",
+      nombre: "Orçador interativo com PDF",
+      descripcion: "Calculadora personalizada, gestão de tarifas e geração de documentos.",
     },
     "catalogo-modo-vidriera": {
-      nombre: "Catálogo de produtos",
-      descripcion: "Produtos por categoria com consultas diretas.",
+      nombre: "Catálogo digital sem carrinho",
+      descripcion: "Gestão de fichas, categorias, fotos e consultas comerciais.",
+    },
+    "venta-online": {
+      nombre: "Loja com carrinho e pedidos",
+      descripcion: "Catálogo administrável, carrinho e gestão de pedidos.",
+    },
+    "buscador-filtros-avanzados": {
+      nombre: "Busca e filtros avançados",
+      descripcion: "Pesquisa por texto e combinação de até três atributos.",
+    },
+    "reglas-avanzadas-cotizacion": {
+      nombre: "Regras avançadas de cotação",
+      descripcion: "Até três condições adicionais de cálculo por quantidade, região ou categoria.",
+    },
+    "mercado-pago": {
+      nombre: "Integração com Mercado Pago",
+      descripcion: "Cobranças online, confirmação automática e atualização do status do pedido.",
+    },
+    "gestion-stock-variantes": {
+      nombre: "Gestão de estoque e variações",
+      descripcion: "Controle de estoque por tamanho, cor ou apresentação em um depósito.",
+    },
+    "gestion-envios": {
+      nombre: "Gestão de envios",
+      descripcion: "Configuração de até dez zonas de entrega, tarifas e retirada na loja.",
+    },
+    "cupones-promocionales": {
+      nombre: "Cupons e códigos promocionais",
+      descripcion: "Criação de descontos com validade e limites de utilização.",
+    },
+    "carga-productos-adicionales": {
+      nombre: "Carga de produtos adicionais",
+      descripcion: "Inclusão de até 25 produtos a partir de uma planilha organizada.",
+    },
+    "cobro-senas-online": {
+      nombre: "Cobrança de sinal online",
+      descripcion: "Integração com Mercado Pago para confirmar reservas mediante antecipação.",
+    },
+    "gestion-multiples-profesionales": {
+      nombre: "Gestão de múltiplos profissionais",
+      descripcion: "Até três agendas adicionais com horários e disponibilidade independentes.",
+    },
+    "recordatorios-automaticos": {
+      nombre: "Lembretes automáticos",
+      descripcion: "Envio programado de lembretes por e-mail e link de cancelamento.",
+    },
+    "whatsapp-automatizado": {
+      nombre: "WhatsApp com mensagens personalizadas",
+      descripcion: "Mensagens por produto, serviço ou seção e direcionamento para diferentes números.",
+    },
+    "email-transaccional-resend": {
+      nombre: "E-mails automáticos e documentos",
+      descripcion: "Configuração de remetente, até dois modelos adicionais e envio de documentos.",
+    },
+    "integracion-crm": {
+      nombre: "Integração com CRM",
+      descripcion: "Registro automático de consultas em um CRM com API disponível.",
+    },
+    "asistente-virtual-ia": {
+      nombre: "Assistente virtual com inteligência artificial",
+      descripcion: "Chat integrado com informações do negócio, até 30 respostas de referência e encaminhamento comercial (consumo da API de IA cobrado à parte).",
+    },
+    "seo-tecnico-avanzado": {
+      nombre: "SEO técnico avançado",
+      descripcion: "Dados estruturados, configuração do Search Console e revisão de indexação.",
+    },
+    "google-analytics-conversiones": {
+      nombre: "Google Analytics e conversões",
+      descripcion: "Configuração de medição de visitas e até quatro eventos comerciais.",
+    },
+    "gestion-dominio-dns-correos": {
+      nombre: "Domínio, DNS e e-mails corporativos",
+      descripcion: "Configuração de um domínio, certificado SSL e até três caixas de e-mail.",
     },
     "mantenimiento-mensual": {
-      nombre: "Suporte, Atualizações e Backup Mensal",
-      descripcion: "Monitoramento contínuo de disponibilidade, correções e cópias de segurança.",
+      nombre: "Manutenção essencial",
+      descripcion: "Monitoramento, atualizações, backup mensal e até uma hora de ajustes menores.",
+    },
+    "mantenimiento-operativo": {
+      nombre: "Manutenção operacional",
+      descripcion: "Supervisão de operações, backup diário, controle de erros e até duas horas de ajustes mensais.",
     },
   },
 };

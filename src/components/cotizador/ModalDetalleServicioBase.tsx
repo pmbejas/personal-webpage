@@ -293,6 +293,7 @@ function CuerpoModalDetalleServicio({
                     <span>{textoAdicional.nombre}</span>
                     <span className="text-[11px] font-mono text-[rgb(var(--tema-acento-claro-rgb))]">
                       +{formatearMonedaArs(adicional.precio)}
+                      {adicional.esRecurrente ? "/mes" : ""}
                     </span>
                   </span>
                 );

@@ -58,6 +58,7 @@ function construirEnlaceWhatsAppResumen(
   textoPromocion: string | null,
   totalPresupuestado: number,
   montoSenaSugerida: number,
+  abonoMensualOpcional: number,
   descripcionProyecto: string
 ): string {
   const encabezadoCodigo = codigoPresupuesto
@@ -86,6 +87,11 @@ function construirEnlaceWhatsAppResumen(
       `• Inversión Total Estimada: ${formatearMonedaArs(totalPresupuestado)} ARS`,
       `• Seña sugerida (50%): ${formatearMonedaArs(montoSenaSugerida)} ARS`
     );
+    if (abonoMensualOpcional > 0) {
+      lineas.push(
+        `• Mantenimiento mensual opcional: ${formatearMonedaArs(abonoMensualOpcional)} ARS/mes`
+      );
+    }
   }
 
   if (descripcionProyecto.trim().length > 0) {
@@ -153,11 +159,22 @@ export function ResumenCotizacionLateral({
 
   const esCotizacionAMedida = servicioSeleccionado.precioBase === 0;
 
-  // 1. Cálculos matemáticos sincronizados con Presupuesto.cs
+  // 1. Cálculos matemáticos sincronizados con Presupuesto.cs (separando pagos únicos de abonos mensuales)
+  const adicionalesPagoUnico = adicionalesSeleccionados.filter(
+    (item) => !item.esRecurrente
+  );
+  const adicionalesRecurrentes = adicionalesSeleccionados.filter(
+    (item) => item.esRecurrente
+  );
+
   const subtotalBase = servicioSeleccionado.precioBase;
   const subtotalSeccionesExtra =
     cantidadSeccionesExtra * servicioSeleccionado.precioSeccionExtra;
-  const subtotalAdicionales = adicionalesSeleccionados.reduce(
+  const subtotalAdicionales = adicionalesPagoUnico.reduce(
+    (acumulado, item) => acumulado + item.precio,
+    0
+  );
+  const totalAbonoMensual = adicionalesRecurrentes.reduce(
     (acumulado, item) => acumulado + item.precio,
     0
   );
@@ -185,9 +202,7 @@ export function ResumenCotizacionLateral({
   const montoSenaSugerida = Math.round(totalPresupuestado * 0.5);
   const tieneDescuento = tieneCupon || calculoPromocion.tienePromocion;
 
-  const adicionalRecurrente = adicionalesSeleccionados.find(
-    (item) => item.esRecurrente
-  );
+  const adicionalRecurrente = adicionalesRecurrentes[0];
 
   const manejarValidarCupon = async () => {
     if (!codigoCupon.trim() || esCotizacionAMedida) return;
@@ -221,7 +236,7 @@ export function ResumenCotizacionLateral({
     servicioSeleccionado.descripcionComercial
   );
 
-  const nombresAdicionalesLocalizados = adicionalesSeleccionados.map(
+  const nombresAdicionalesLocalizados = adicionalesPagoUnico.map(
     (adicional) =>
       localizarTextoCatalogo(
         idioma,
@@ -255,6 +270,7 @@ export function ResumenCotizacionLateral({
       textoPromocionResumen,
       totalPresupuestado,
       montoSenaSugerida,
+      totalAbonoMensual,
       descripcionProyecto
     );
 
@@ -264,12 +280,19 @@ export function ResumenCotizacionLateral({
 
   const renderizarContenidoResumen = (esVistaMovil: boolean) => (
     <div
-      className={`relative rounded-[32px] bg-[#0c0a09]/95 border border-white/15 shadow-[0_20px_60px_rgba(0,0,0,0.85)] p-5 sm:p-6 overflow-hidden flex flex-col justify-between ${
+      className={`relative rounded-[32px] bg-gradient-to-b from-[#102642]/95 via-[#0b172a]/95 to-[#080f1d]/98 border border-[rgb(var(--tema-acento-claro-rgb)/0.32)] shadow-[0_24px_64px_rgba(0,0,0,0.88),0_0_38px_rgb(var(--tema-acento-rgb)/0.16)] p-5 sm:p-6 overflow-hidden flex flex-col justify-between ${
         esVistaMovil ? "" : "h-full"
       }`}
     >
-      {/* Resplandor ambiental superior */}
-      <div className="pointer-events-none absolute -top-24 -left-24 w-64 h-64 rounded-full bg-[rgb(var(--tema-acento-rgb)/0.14)] blur-3xl" />
+      {/* Línea superior luminosa sutil alineada al acento del sitio */}
+      <div
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[rgb(var(--tema-acento-claro-rgb)/0.75)] to-transparent"
+        aria-hidden="true"
+      />
+
+      {/* Resplandor ambiental superior e inferior sutil */}
+      <div className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[rgb(var(--tema-acento-rgb)/0.20)] blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-28 -right-20 w-64 h-64 rounded-full bg-[rgb(var(--tema-acento-oscuro-rgb)/0.16)] blur-3xl" />
 
       {/* Zona Superior: Cabecera + Desglose flexible */}
       <div className="relative z-10 flex flex-col min-h-0 flex-1">
@@ -379,6 +402,7 @@ export function ResumenCotizacionLateral({
                           </span>
                           <span className="font-mono text-neutral-200 shrink-0">
                             +{formatearMonedaArs(adicional.precio)}
+                            {adicional.esRecurrente ? "/mes" : ""}
                           </span>
                         </li>
                       );
@@ -529,8 +553,8 @@ export function ResumenCotizacionLateral({
 
         {/* Seña Sugerida (50%) */}
         {!esCotizacionAMedida && (
-          <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-white/[0.03] border border-white/10">
-            <span className="text-neutral-400">
+          <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-[rgb(var(--tema-acento-rgb)/0.10)] border border-[rgb(var(--tema-acento-claro-rgb)/0.24)]">
+            <span className="text-neutral-300">
               {traducciones("senaSugerida")}
             </span>
             <span className="font-mono font-bold tabular-nums text-[rgb(var(--tema-acento-claro-rgb))]">
@@ -539,11 +563,11 @@ export function ResumenCotizacionLateral({
           </div>
         )}
 
-        {/* Nota si incluye mantenimiento recurrente */}
-        {!esCotizacionAMedida && adicionalRecurrente && (
-          <p className="text-[11px] font-mono text-realce-300/90 bg-realce-500/10 border border-realce-500/20 rounded-xl px-3 py-1.5">
+        {/* Nota si incluye mantenimiento recurrente (separado del total y descuento inicial) */}
+        {!esCotizacionAMedida && adicionalRecurrente && totalAbonoMensual > 0 && (
+          <p className="text-[11px] font-mono text-realce-300/95 bg-realce-500/12 border border-realce-500/25 rounded-xl px-3 py-1.5">
             {traducciones("notaAbonoMensual")}{" "}
-            {formatearMonedaArs(adicionalRecurrente.precio)}/mes.
+            {formatearMonedaArs(totalAbonoMensual)}/mes.
           </p>
         )}
 
@@ -616,7 +640,7 @@ export function ResumenCotizacionLateral({
         <button
           type="button"
           onClick={() => setPanelMovilAbierto(true)}
-          className="w-full px-4 py-3 rounded-2xl bg-[#0c0a09]/95 backdrop-blur-xl border border-[rgb(var(--tema-acento-rgb)/0.5)] shadow-[0_12px_35px_rgba(0,0,0,0.85),0_0_20px_rgba(var(--tema-acento-rgb),0.25)] flex items-center justify-between gap-3 text-left"
+          className="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-[#0f243f]/95 via-[#0b182c]/95 to-[#091220]/95 backdrop-blur-xl border border-[rgb(var(--tema-acento-claro-rgb)/0.45)] shadow-[0_12px_35px_rgba(0,0,0,0.85),0_0_24px_rgb(var(--tema-acento-rgb)/0.28)] flex items-center justify-between gap-3 text-left"
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <div className="w-9 h-9 rounded-xl bg-[rgb(var(--tema-acento-rgb)/0.15)] border border-[rgb(var(--tema-acento-rgb)/0.35)] flex items-center justify-center text-[rgb(var(--tema-acento-claro-rgb))] shrink-0">

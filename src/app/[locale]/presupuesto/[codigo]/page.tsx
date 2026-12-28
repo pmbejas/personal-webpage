@@ -249,6 +249,22 @@ export default async function PaginaValidacionPresupuesto({
                       </span>
                     </div>
                   )}
+
+                  {Boolean(
+                    presupuesto.abonoMensualOpcional &&
+                      presupuesto.abonoMensualOpcional > 0
+                  ) && (
+                    <div className="w-full pt-2 mt-1 border-t border-white/5 flex items-center justify-between text-xs font-mono text-amber-300">
+                      <span>Mantenimiento mensual (opcional)</span>
+                      <span className="font-bold tabular-nums">
+                        {formatearMonto(
+                          presupuesto.abonoMensualOpcional!,
+                          presupuesto.moneda
+                        )}{" "}
+                        / mes
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
