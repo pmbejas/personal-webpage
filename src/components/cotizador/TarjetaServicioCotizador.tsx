@@ -2,7 +2,14 @@
 
 import React from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarCheck, Check, Clock, Layers, Sparkles } from "lucide-react";
+import {
+  CalendarCheck,
+  Check,
+  Clock,
+  Eye,
+  Layers,
+  Sparkles,
+} from "lucide-react";
 import {
   CalculoPrecioPromocional,
   ServicioBaseResponse,
@@ -11,6 +18,7 @@ import {
   formatearMonedaArs,
   localizarTextoCatalogo,
 } from "@/utils/utilidadesCotizador";
+import { extraerResumenCortoComercial } from "@/utils/formatoComercialHtml";
 import { ListonPromocional } from "./ListonPromocional";
 
 interface PropiedadesTarjetaServicioCotizador {
@@ -18,18 +26,20 @@ interface PropiedadesTarjetaServicioCotizador {
   calculoPrecio: CalculoPrecioPromocional;
   estaSeleccionado: boolean;
   alSeleccionar: (servicioId: string) => void;
+  alVerDetalle: (servicio: ServicioBaseResponse) => void;
 }
 
 /**
  * Tarjeta interactiva compacta para el Paso 01 (Selección del Tipo de Producto).
- * - No incluye selector de secciones adicionales (movido al Paso 02).
- * - Si el precio es 0 (Software a Medida), muestra la leyenda "A convenir luego de la primera entrevista".
+ * - Muestra resumen introductorio limpio (sin etiquetas HTML crudas) e incluye botón "Ver más"
+ *   para desplegar el popup con toda la descripción enriquecida y alcances del servicio base.
  */
 export function TarjetaServicioCotizador({
   servicio,
   calculoPrecio,
   estaSeleccionado,
   alSeleccionar,
+  alVerDetalle,
 }: PropiedadesTarjetaServicioCotizador) {
   const idioma = useLocale();
   const traducciones = useTranslations("cotizador");
@@ -42,18 +52,24 @@ export function TarjetaServicioCotizador({
     servicio.descripcionComercial
   );
 
+  const resumenCorto = extraerResumenCortoComercial(
+    textosLocalizados.descripcion
+  );
+
   return (
     <div
       role="button"
       tabIndex={0}
       onClick={() => alSeleccionar(servicio.id)}
       onKeyDown={(evento) => {
+        if (evento.target !== evento.currentTarget) {
+          return;
+        }
         if (evento.key === "Enter" || evento.key === " ") {
           evento.preventDefault();
           alSeleccionar(servicio.id);
         }
       }}
-      /* [MEJORA-VISUAL-05] Superficie neutra en tarjetas no seleccionadas; glow exclusivo en la elegida */
       className={`group relative rounded-2xl p-4 sm:p-5 transition-all duration-300 cursor-pointer flex flex-col justify-between overflow-hidden border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-rgb))] ${
         estaSeleccionado
           ? "bg-[rgb(var(--tema-acento-rgb)/0.16)] border-[rgb(var(--tema-acento-rgb))] shadow-[0_0_32px_rgb(var(--tema-acento-rgb)/0.32)]"
@@ -106,10 +122,10 @@ export function TarjetaServicioCotizador({
         </h3>
 
         <p
-          title={textosLocalizados.descripcion}
+          title={resumenCorto}
           className="mt-1.5 text-xs text-neutral-400 leading-snug line-clamp-2"
         >
-          {textosLocalizados.descripcion}
+          {resumenCorto}
         </p>
 
         {/* 3. Metadatos de alcance base */}
@@ -140,8 +156,8 @@ export function TarjetaServicioCotizador({
         </div>
       </div>
 
-      {/* 4. Bloque de Precios (Precio con oferta o Leyenda 'A convenir luego de la primera entrevista') */}
-      <div className="mt-3.5 pt-3 border-t border-[rgb(var(--tema-acento-rgb)/0.2)]">
+      {/* 4. Bloque de Precios + Botón "Ver más" */}
+      <div className="mt-4 pt-3 border-t border-[rgb(var(--tema-acento-rgb)/0.2)] flex flex-col gap-3">
         {esPrecioAConvenir ? (
           <div className="p-2.5 rounded-xl bg-[rgb(var(--tema-acento-rgb)/0.1)] border border-[rgb(var(--tema-acento-rgb)/0.3)]">
             <span className="text-xs sm:text-sm font-bold text-[rgb(var(--tema-acento-claro-rgb))] block leading-snug">
@@ -180,6 +196,18 @@ export function TarjetaServicioCotizador({
             <span className="text-[11px] font-mono text-neutral-400">ARS</span>
           </div>
         )}
+
+        <button
+          type="button"
+          onClick={(evento) => {
+            evento.stopPropagation();
+            alVerDetalle(servicio);
+          }}
+          className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white/[0.05] hover:bg-[rgb(var(--tema-acento-rgb)/0.18)] text-neutral-200 hover:text-[rgb(var(--tema-acento-claro-rgb))] border border-white/10 hover:border-[rgb(var(--tema-acento-rgb)/0.45)] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-rgb))]"
+        >
+          <Eye className="w-3.5 h-3.5 text-[rgb(var(--tema-acento-claro-rgb))]" />
+          <span>{traducciones("verMas")}</span>
+        </button>
       </div>
     </div>
   );

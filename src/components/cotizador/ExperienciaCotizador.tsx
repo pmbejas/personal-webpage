@@ -25,6 +25,7 @@ import {
   AdicionalResponse,
   CatalogoPublicoResponse,
   CrearPresupuestoResponse,
+  ServicioBaseResponse,
   ValidarCuponResponse,
 } from "@/types/Catalogo";
 import { servicioCatalogo } from "@/services/ServicioCatalogo";
@@ -32,6 +33,7 @@ import { VERSION_SITIO } from "@/data/datosVersion";
 import { FondoHumoSutil } from "@/components/animacion/FondoHumoSutil";
 import { MenuFlotanteDerecho } from "@/components/diseno-v2/MenuFlotanteDerecho";
 import { TarjetaServicioCotizador } from "./TarjetaServicioCotizador";
+import { ModalDetalleServicioBase } from "./ModalDetalleServicioBase";
 import { SelectorAdicionalesPorGrupo } from "./SelectorAdicionalesPorGrupo";
 import { ResumenCotizacionLateral } from "./ResumenCotizacionLateral";
 import { EsqueletoCotizador } from "./EsqueletoCotizador";
@@ -125,6 +127,8 @@ export function ExperienciaCotizador({
   const [huboCambioManual, setHuboCambioManual] = useState<boolean>(false);
   const [modalConfirmarSalidaAbierto, setModalConfirmarSalidaAbierto] =
     useState<boolean>(false);
+  const [servicioDetalleModal, setServicioDetalleModal] =
+    useState<ServicioBaseResponse | null>(null);
 
   /**
    * Consulta en vivo el tarifario oficial desde la API del Backend con reintento automático
@@ -661,7 +665,7 @@ export function ExperienciaCotizador({
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3 sm:gap-3.5">
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                   {serviciosOrdenados.map((servicio) => {
                     const promoParaServicio =
                       servicio.precioBase === 0
@@ -685,6 +689,7 @@ export function ExperienciaCotizador({
                           servicio.id === servicioSeleccionado.id
                         }
                         alSeleccionar={seleccionarServicioBase}
+                        alVerDetalle={setServicioDetalleModal}
                       />
                     );
                   })}
@@ -1009,6 +1014,40 @@ export function ExperienciaCotizador({
           </footer>
         </main>
       </div>
+
+      {/* Popup informativo completo del Servicio Base ('Ver más') */}
+      <ModalDetalleServicioBase
+        servicio={servicioDetalleModal}
+        calculoPrecio={
+          servicioDetalleModal
+            ? servicioCatalogo.calcularPrecioConPromocion(
+                servicioDetalleModal.precioBase,
+                servicioDetalleModal.precioBase === 0 || !catalogoActual
+                  ? null
+                  : servicioCatalogo.resolverPromocionParaServicio(
+                      servicioDetalleModal.id,
+                      catalogoActual.promocionesActivas
+                    )
+              )
+            : null
+        }
+        adicionalesCompatibles={
+          servicioDetalleModal
+            ? servicioDetalleModal.adicionalesCompatiblesIds
+                .map((id) => todosLosAdicionales.get(id))
+                .filter((item): item is AdicionalResponse => Boolean(item))
+            : []
+        }
+        estaSeleccionado={
+          Boolean(
+            servicioDetalleModal &&
+              servicioSeleccionado &&
+              servicioDetalleModal.id === servicioSeleccionado.id
+          )
+        }
+        alCerrar={() => setServicioDetalleModal(null)}
+        alSeleccionarServicio={seleccionarServicioBase}
+      />
 
       {/* Ventana Modal de Control de Cambios al pulsar 'Volver al inicio' */}
       <AnimatePresence>
