@@ -518,14 +518,18 @@ export function ExperienciaCotizador({
       data-v2="true"
       className="relative min-h-screen bg-[#070606] text-neutral-100 selection:bg-[rgb(var(--tema-acento-rgb))] selection:text-black"
     >
-      {/* Fondo Ambiental de Humo Sutil */}
+      {/* Fondo Ambiental de Humo Sutil + Grilla de puntos muy tenue */}
       <FondoHumoSutil />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-0 fondo-grilla-puntos-cotizador"
+      />
 
       {/* Menú Dock Flotante Derecho */}
       <MenuFlotanteDerecho />
 
       {/* Disposición Espacial Split-Screen (Resumen Fijo a la Izquierda + Wizard por Pasos a la Derecha) */}
-      <div className="relative z-10 max-w-[1700px] mx-auto px-3 sm:px-6 lg:px-8 pt-16 sm:pt-20 lg:pt-6 pb-24 lg:pb-8 flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+      <div className="relative z-10 max-w-[1700px] mx-auto px-3 sm:px-6 lg:px-8 pt-16 sm:pt-20 lg:pt-6 pb-28 lg:pb-24 flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
         {/* Placeholder invisible para reservar el ancho exacto del Resumen en el flujo flex */}
         <div
           className="hidden lg:block lg:w-[360px] xl:w-[395px] shrink-0 pointer-events-none opacity-0"
@@ -558,80 +562,115 @@ export function ExperienciaCotizador({
             <button
               type="button"
               onClick={manejarIntentoVolverInicio}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white/5 hover:bg-white/10 text-neutral-200 hover:text-white border border-white/10 hover:border-[rgb(var(--tema-acento-rgb)/0.45)] transition-all cursor-pointer shrink-0"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-white/[0.04] hover:bg-white/[0.09] text-neutral-200 hover:text-white border border-white/10 hover:border-white/25 transition-all cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[rgb(var(--tema-acento-claro-rgb))]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-neutral-300" />
               <span>{traducciones("volverAlPortafolio")}</span>
             </button>
 
-            {/* Títulos PASO 01, PASO 02 (persistente, gris si no aplica), PASO 03 en la misma fila superior */}
+            {/* Títulos PASO 01, PASO 02 y PASO 03 con barra conectora horizontal y paso activo en ámbar cálido */}
             <nav
               aria-label="Pasos del cotizador"
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-wrap items-center gap-2 sm:gap-0"
             >
               {/* PASO 01 */}
               <button
                 type="button"
                 onClick={() => irAPasoDesdeBarraSuperior(1)}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer border ${
+                aria-current={pasoActual === 1 ? "step" : undefined}
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
                   pasoActual === 1
-                    ? "bg-[rgb(var(--tema-acento-rgb))] text-black border-[rgb(var(--tema-acento-claro-rgb))] shadow-[0_0_18px_rgba(var(--tema-acento-rgb),0.45)]"
-                    : "bg-[rgb(var(--tema-acento-rgb)/0.06)] text-[rgb(var(--tema-acento-claro-rgb))] border-[rgb(var(--tema-acento-rgb)/0.35)] hover:bg-[rgb(var(--tema-acento-rgb)/0.12)] hover:border-[rgb(var(--tema-acento-rgb)/0.6)]"
+                    ? "bg-amber-500/15 text-amber-300 border-amber-400/45 shadow-[0_0_18px_rgba(245,158,11,0.18)]"
+                    : pasoActual > 1
+                    ? "bg-amber-500/[0.08] text-amber-200 border-amber-400/30 hover:bg-amber-500/15 hover:border-amber-400/50"
+                    : "bg-white/[0.04] text-neutral-300 border-white/10 hover:bg-white/[0.08] hover:text-white"
                 }`}
               >
                 {pasoActual > 1 ? (
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  <Check className="w-3.5 h-3.5 stroke-[3] text-amber-400" aria-hidden="true" />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Sparkles className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
                 )}
                 <span>
                   {traducciones("paso1Etiqueta")} · {traducciones("paso1Corto")}
                 </span>
               </button>
 
-              {/* PASO 02 (Visible siempre. Si el producto elegido no tiene adicionales, se muestra en gris deshabilitado) */}
+              {/* Barra conectora 01 -> 02 */}
+              <span
+                aria-hidden="true"
+                className={`hidden sm:block h-px w-5 md:w-7 transition-colors ${
+                  pasoActual > 1 ? "bg-amber-400/45" : "bg-white/15"
+                }`}
+              />
+
+              {/* PASO 02 (Visible siempre. Si el producto elegido no tiene adicionales, se muestra deshabilitado con contraste legible) */}
               <button
                 type="button"
                 onClick={() => irAPasoDesdeBarraSuperior(2)}
                 disabled={!productoTieneAdicionales}
                 aria-disabled={!productoTieneAdicionales}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all border ${
+                aria-current={pasoActual === 2 ? "step" : undefined}
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
                   !productoTieneAdicionales
-                    ? "bg-white/[0.02] text-neutral-600 border-white/[0.06] opacity-50 cursor-not-allowed select-none"
+                    ? "bg-white/[0.03] text-neutral-400 border-white/10 cursor-not-allowed select-none"
                     : pasoActual === 2
-                    ? "bg-[rgb(var(--tema-acento-rgb))] text-black border-[rgb(var(--tema-acento-claro-rgb))] shadow-[0_0_18px_rgba(var(--tema-acento-rgb),0.45)] cursor-pointer"
-                    : "bg-[rgb(var(--tema-acento-rgb)/0.06)] text-[rgb(var(--tema-acento-claro-rgb))] border-[rgb(var(--tema-acento-rgb)/0.35)] hover:bg-[rgb(var(--tema-acento-rgb)/0.12)] hover:border-[rgb(var(--tema-acento-rgb)/0.6)] cursor-pointer"
+                    ? "bg-amber-500/15 text-amber-300 border-amber-400/45 shadow-[0_0_18px_rgba(245,158,11,0.18)] cursor-pointer"
+                    : pasoActual > 2
+                    ? "bg-amber-500/[0.08] text-amber-200 border-amber-400/30 hover:bg-amber-500/15 hover:border-amber-400/50 cursor-pointer"
+                    : "bg-white/[0.04] text-neutral-300 border-white/10 hover:bg-white/[0.08] hover:text-white cursor-pointer"
                 }`}
               >
                 {productoTieneAdicionales && pasoActual > 2 ? (
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  <Check className="w-3.5 h-3.5 stroke-[3] text-amber-400" aria-hidden="true" />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Sparkles
+                    className={`w-3.5 h-3.5 ${
+                      pasoActual === 2 ? "text-amber-400" : "text-neutral-400"
+                    }`}
+                    aria-hidden="true"
+                  />
                 )}
                 <span>
                   {traducciones("paso2Etiqueta")} · {traducciones("paso2Corto")}
                   {!productoTieneAdicionales && (
-                    <span className="ml-1 text-[10px] opacity-75 font-normal">
+                    <span className="ml-1 text-[10px] font-normal">
                       {traducciones("paso2NoAplica")}
                     </span>
                   )}
                 </span>
               </button>
 
+              {/* Barra conectora 02 -> 03 */}
+              <span
+                aria-hidden="true"
+                className={`hidden sm:block h-px w-5 md:w-7 transition-colors ${
+                  pasoActual > 2 ? "bg-amber-400/45" : "bg-white/15"
+                }`}
+              />
+
               {/* PASO 03 (Proyecto y Contacto) */}
               <button
                 type="button"
                 onClick={() => irAPasoDesdeBarraSuperior(3)}
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer border ${
+                aria-current={pasoActual === 3 ? "step" : undefined}
+                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold transition-all cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
                   pasoActual === 3
-                    ? "bg-[rgb(var(--tema-acento-rgb))] text-black border-[rgb(var(--tema-acento-claro-rgb))] shadow-[0_0_18px_rgba(var(--tema-acento-rgb),0.45)]"
-                    : "bg-[rgb(var(--tema-acento-rgb)/0.06)] text-[rgb(var(--tema-acento-claro-rgb))] border-[rgb(var(--tema-acento-rgb)/0.35)] hover:bg-[rgb(var(--tema-acento-rgb)/0.12)] hover:border-[rgb(var(--tema-acento-rgb)/0.6)]"
+                    ? "bg-amber-500/15 text-amber-300 border-amber-400/45 shadow-[0_0_18px_rgba(245,158,11,0.18)]"
+                    : cotizacionFinalizada
+                    ? "bg-amber-500/[0.08] text-amber-200 border-amber-400/30 hover:bg-amber-500/15 hover:border-amber-400/50"
+                    : "bg-white/[0.04] text-neutral-300 border-white/10 hover:bg-white/[0.08] hover:text-white"
                 }`}
               >
                 {cotizacionFinalizada ? (
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  <Check className="w-3.5 h-3.5 stroke-[3] text-amber-400" aria-hidden="true" />
                 ) : (
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Sparkles
+                    className={`w-3.5 h-3.5 ${
+                      pasoActual === 3 ? "text-amber-400" : "text-neutral-400"
+                    }`}
+                    aria-hidden="true"
+                  />
                 )}
                 <span>
                   {traducciones("paso3Etiqueta")} · {traducciones("paso3Corto")}
@@ -695,15 +734,22 @@ export function ExperienciaCotizador({
                   })}
                 </div>
 
-                {/* Botón Siguiente del Paso 01 */}
+                {/* CTA principal del Paso 01 en ámbar cálido unificado */}
                 <div className="flex items-center justify-end pt-2">
                   <button
                     type="button"
                     onClick={avanzarDesdePaso1}
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-[rgb(var(--tema-acento-rgb))] text-black shadow-[0_0_22px_rgba(var(--tema-acento-rgb),0.4)] hover:shadow-[0_0_30px_rgba(var(--tema-acento-rgb),0.65)] hover:scale-[1.02] active:scale-95 transition-all cursor-pointer"
+                    className="group inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-neutral-950 border border-amber-300/60 shadow-[0_8px_24px_rgba(245,158,11,0.28)] hover:shadow-[0_10px_30px_rgba(245,158,11,0.42)] hover:scale-[1.01] active:scale-[0.99] motion-reduce:transform-none transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
                   >
-                    <span>{traducciones("botonSiguiente")}</span>
-                    <ArrowRight className="w-4 h-4" />
+                    <span>
+                      {productoTieneAdicionales
+                        ? traducciones("continuarAAdicionales")
+                        : traducciones("continuarAContacto")}
+                    </span>
+                    <ArrowRight
+                      className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:transform-none"
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
               </motion.section>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -153,6 +153,8 @@ export function ResumenCotizacionLateral({
   const [codigoCupon, setCodigoCupon] = useState<string>("");
   const [validandoCupon, setValidandoCupon] = useState<boolean>(false);
   const [errorCupon, setErrorCupon] = useState<string | null>(null);
+  const [tooltipSenaAbierto, setTooltipSenaAbierto] = useState<boolean>(false);
+  const idTooltipSena = useId();
 
   const idioma = useLocale();
   const traducciones = useTranslations("cotizador");
@@ -280,28 +282,27 @@ export function ResumenCotizacionLateral({
 
   const renderizarContenidoResumen = (esVistaMovil: boolean) => (
     <div
-      className={`relative rounded-[32px] bg-gradient-to-b from-[#102642]/95 via-[#0b172a]/95 to-[#080f1d]/98 border border-[rgb(var(--tema-acento-claro-rgb)/0.32)] shadow-[0_24px_64px_rgba(0,0,0,0.88),0_0_38px_rgb(var(--tema-acento-rgb)/0.16)] p-5 sm:p-6 overflow-hidden flex flex-col justify-between ${
+      className={`relative rounded-[28px] bg-[#0b1018]/78 backdrop-blur-xl border border-white/[0.10] shadow-[0_24px_64px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)] p-5 sm:p-6 overflow-hidden flex flex-col justify-between ${
         esVistaMovil ? "" : "h-full"
       }`}
     >
-      {/* Línea superior luminosa sutil alineada al acento del sitio */}
+      {/* Línea superior luminosa sutil */}
       <div
-        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-[rgb(var(--tema-acento-claro-rgb)/0.75)] to-transparent"
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/55 to-transparent"
         aria-hidden="true"
       />
 
-      {/* Resplandor ambiental superior e inferior sutil */}
-      <div className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-[rgb(var(--tema-acento-rgb)/0.20)] blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-28 -right-20 w-64 h-64 rounded-full bg-[rgb(var(--tema-acento-oscuro-rgb)/0.16)] blur-3xl" />
+      {/* Resplandor ambiental superior muy sutil */}
+      <div className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 rounded-full bg-cyan-500/[0.08] blur-3xl" />
 
       {/* Zona Superior: Cabecera + Desglose flexible */}
       <div className="relative z-10 flex flex-col min-h-0 flex-1">
-        {/* Cabecera del Resumen con Robot Isotipo a la izquierda */}
-        <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-white/10 shrink-0">
+        {/* Cabecera del Resumen con Robot Isotipo en su cian/turquesa original */}
+        <div className="flex items-center justify-between gap-3 pb-4 border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="relative h-11 w-auto shrink-0 flex items-center justify-center">
+            <div className="bracey-color-original relative h-11 w-auto shrink-0 flex items-center justify-center">
               <div
-                className="absolute inset-0 -m-1.5 rounded-full bg-[radial-gradient(circle_at_center,rgba(var(--tema-acento-rgb),0.4)_0%,transparent_75%)] blur-md pointer-events-none"
+                className="absolute inset-0 -m-1.5 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.34)_0%,transparent_75%)] blur-md pointer-events-none"
                 aria-hidden="true"
               />
               <IsotipoLogo className="h-full w-auto relative z-10" />
@@ -342,7 +343,7 @@ export function ResumenCotizacionLateral({
                 {textosServicio.nombre}
               </span>
             </div>
-            <span className="font-mono font-semibold text-neutral-200 shrink-0">
+            <span className="font-mono tabular-nums font-semibold text-neutral-100 shrink-0">
               {esCotizacionAMedida
                 ? traducciones("aConvenirCorto")
                 : formatearMonedaArs(subtotalBase)}
@@ -351,8 +352,8 @@ export function ResumenCotizacionLateral({
 
           {/* Si es Cotización a Medida ($0), mostrar aclaración formal */}
           {esCotizacionAMedida ? (
-            <div className="mt-2 p-3.5 rounded-2xl bg-[rgb(var(--tema-acento-rgb)/0.1)] border border-[rgb(var(--tema-acento-rgb)/0.3)] flex items-start gap-2.5">
-              <Info className="w-4 h-4 text-[rgb(var(--tema-acento-claro-rgb))] shrink-0 mt-0.5" />
+            <div className="mt-2 p-3.5 rounded-2xl bg-cyan-500/[0.08] border border-cyan-400/25 flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-cyan-300 shrink-0 mt-0.5" />
               <p className="text-xs text-neutral-200 leading-relaxed">
                 {traducciones("aclaracionResumenAConvenir")}
               </p>
@@ -366,7 +367,7 @@ export function ResumenCotizacionLateral({
                     {traducciones("conceptoSeccionesExtra")} (+
                     {cantidadSeccionesExtra})
                   </span>
-                  <span className="font-mono font-semibold text-neutral-200 shrink-0">
+                  <span className="font-mono tabular-nums font-semibold text-neutral-100 shrink-0">
                     +{formatearMonedaArs(subtotalSeccionesExtra)}
                   </span>
                 </div>
@@ -380,7 +381,7 @@ export function ResumenCotizacionLateral({
                 </span>
 
                 {adicionalesSeleccionados.length === 0 ? (
-                  <span className="text-xs text-neutral-500 italic">
+                  <span className="text-xs text-neutral-400 italic">
                     {traducciones("sinAdicionales")}
                   </span>
                 ) : (
@@ -400,7 +401,7 @@ export function ResumenCotizacionLateral({
                           <span className="leading-snug truncate">
                             {textoAdicional.nombre}
                           </span>
-                          <span className="font-mono text-neutral-200 shrink-0">
+                          <span className="font-mono tabular-nums text-neutral-100 shrink-0">
                             +{formatearMonedaArs(adicional.precio)}
                             {adicional.esRecurrente ? "/mes" : ""}
                           </span>
@@ -427,7 +428,7 @@ export function ResumenCotizacionLateral({
                       </div>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="font-mono font-extrabold text-xs sm:text-sm text-emerald-400">
+                      <span className="font-mono tabular-nums font-extrabold text-xs sm:text-sm text-emerald-400">
                         -{formatearMonedaArs(montoDescuento)}
                       </span>
                       {!cotizacionFinalizada && (
@@ -445,19 +446,19 @@ export function ResumenCotizacionLateral({
                 </div>
               ) : calculoPromocion.tienePromocion ? (
                 <div className="mt-auto pt-2 shrink-0">
-                  <div className="p-2.5 rounded-2xl bg-realce-500/12 border border-realce-500/35 flex items-center justify-between gap-2">
+                  <div className="p-2.5 rounded-2xl bg-amber-500/12 border border-amber-400/35 flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <Sparkles className="w-3.5 h-3.5 text-realce-400 shrink-0" />
+                      <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                       <div className="min-w-0">
-                        <span className="text-xs font-bold text-realce-300 block truncate">
+                        <span className="text-xs font-bold text-amber-300 block truncate">
                           {traducciones("descuentoPromocional")}
                         </span>
-                        <span className="text-[10px] font-mono text-realce-400/90 block truncate">
+                        <span className="text-[10px] font-mono text-amber-300/90 block truncate">
                           {promocionAplicada?.nombre}
                         </span>
                       </div>
                     </div>
-                    <span className="font-mono font-extrabold text-xs sm:text-sm text-realce-400 shrink-0">
+                    <span className="font-mono tabular-nums font-extrabold text-xs sm:text-sm text-amber-400 shrink-0">
                       -{formatearMonedaArs(montoDescuento)}
                     </span>
                   </div>
@@ -485,18 +486,18 @@ export function ResumenCotizacionLateral({
                         }
                       }}
                       placeholder={traducciones("cuponPlaceholder")}
-                      className="w-full min-w-0 bg-white/5 border border-white/15 focus:border-[rgb(var(--tema-acento-rgb))] focus-visible:ring-2 focus-visible:ring-[rgb(var(--tema-acento-rgb)/0.5)] rounded-xl px-2.5 py-1.5 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none transition-colors uppercase tracking-wider"
+                      className="w-full min-w-0 bg-white/[0.04] border border-white/15 focus:border-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/50 rounded-xl px-2.5 py-1.5 text-xs font-mono text-white placeholder:text-neutral-400 focus:outline-none transition-colors uppercase tracking-wider"
                     />
                     <button
                       type="button"
                       onClick={manejarValidarCupon}
                       disabled={validandoCupon || !codigoCupon.trim()}
-                      className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 disabled:cursor-not-allowed border border-white/15 text-xs font-mono font-semibold text-white transition-all flex items-center gap-1 shrink-0 cursor-pointer"
+                      className="px-3 py-1.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] disabled:bg-white/[0.04] disabled:text-neutral-400 disabled:cursor-not-allowed border border-white/15 text-xs font-mono font-semibold text-white transition-all flex items-center gap-1 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                     >
                       {validandoCupon ? (
-                        <Loader2 className="w-3 h-3 animate-spin text-[rgb(var(--tema-acento-rgb))]" />
+                        <Loader2 className="w-3 h-3 animate-spin text-cyan-300" />
                       ) : (
-                        <Tag className="w-3 h-3 text-[rgb(var(--tema-acento-claro-rgb))]" />
+                        <Tag className="w-3 h-3 text-cyan-300" />
                       )}
                       <span>{traducciones("cuponBotonAplicar")}</span>
                     </button>
@@ -513,7 +514,7 @@ export function ResumenCotizacionLateral({
         </div>
       </div>
 
-      {/* Zona Inferior Anclada: Inversión Total Neta, Seña 50%, Plazo y Botones */}
+      {/* Zona Inferior Anclada: Inversión Total Neta, Seña 50% con Tooltip y Botones */}
       <div className="relative z-10 mt-4 flex flex-col gap-3 shrink-0">
         <div className="flex items-baseline justify-between gap-2">
           <span className="text-xs sm:text-sm font-semibold text-neutral-200">
@@ -521,14 +522,13 @@ export function ResumenCotizacionLateral({
           </span>
           <div className="text-right">
             {esCotizacionAMedida ? (
-              <span className="text-sm sm:text-base font-bold font-mono text-[rgb(var(--tema-acento-claro-rgb))]">
+              <span className="text-sm sm:text-base font-bold font-mono text-cyan-300">
                 {traducciones("aConvenirCorto")}
               </span>
             ) : (
               <>
-                {/* [MEJORA-VISUAL-03] Cifras dinámicas con tabular-nums para evitar saltos horizontales */}
                 {tieneDescuento && (
-                  <span className="text-xs font-mono tabular-nums text-neutral-500 line-through block">
+                  <span className="text-xs font-mono tabular-nums text-neutral-400 line-through block">
                     {formatearMonedaArs(subtotalSinDescuento)}
                   </span>
                 )}
@@ -537,7 +537,7 @@ export function ResumenCotizacionLateral({
                     tieneCupon
                       ? "text-emerald-400 drop-shadow-[0_0_16px_rgba(16,185,129,0.3)]"
                       : calculoPromocion.tienePromocion
-                      ? "text-realce-400 drop-shadow-[0_0_16px_rgb(var(--tema-realce-rgb)/0.3)]"
+                      ? "text-amber-400 drop-shadow-[0_0_16px_rgba(245,158,11,0.22)]"
                       : "text-white"
                   }`}
                 >
@@ -551,13 +551,49 @@ export function ResumenCotizacionLateral({
           </div>
         </div>
 
-        {/* Seña Sugerida (50%) */}
+        {/* Seña Sugerida (50%) con tooltip explicativo accesible */}
         {!esCotizacionAMedida && (
-          <div className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-[rgb(var(--tema-acento-rgb)/0.10)] border border-[rgb(var(--tema-acento-claro-rgb)/0.24)]">
-            <span className="text-neutral-300">
-              {traducciones("senaSugerida")}
-            </span>
-            <span className="font-mono font-bold tabular-nums text-[rgb(var(--tema-acento-claro-rgb))]">
+          <div className="relative flex items-center justify-between gap-2 text-xs px-3 py-2.5 rounded-xl bg-cyan-500/[0.08] border border-cyan-400/20">
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-neutral-200 truncate">
+                {traducciones("senaSugerida")}
+              </span>
+              <span
+                className="inline-flex items-center"
+                onMouseEnter={() => setTooltipSenaAbierto(true)}
+                onMouseLeave={() => setTooltipSenaAbierto(false)}
+              >
+                <button
+                  type="button"
+                  aria-label={traducciones("senaInformacionAria")}
+                  aria-expanded={tooltipSenaAbierto}
+                  aria-describedby={tooltipSenaAbierto ? idTooltipSena : undefined}
+                  onFocus={() => setTooltipSenaAbierto(true)}
+                  onBlur={() => setTooltipSenaAbierto(false)}
+                  onClick={() => setTooltipSenaAbierto((previo) => !previo)}
+                  onKeyDown={(evento) => {
+                    if (evento.key === "Escape") {
+                      setTooltipSenaAbierto(false);
+                    }
+                  }}
+                  className="inline-flex h-5 w-5 items-center justify-center rounded-full text-cyan-300/90 hover:text-cyan-200 hover:bg-cyan-400/15 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                >
+                  <Info className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </span>
+            </div>
+
+            {tooltipSenaAbierto && (
+              <div
+                id={idTooltipSena}
+                role="tooltip"
+                className="absolute bottom-full inset-x-0 mb-2 rounded-xl bg-[#111827] border border-cyan-400/35 px-3 py-2 text-[11px] leading-relaxed text-neutral-100 shadow-[0_14px_34px_rgba(0,0,0,0.88)] z-30 pointer-events-none"
+              >
+                {traducciones("tooltipSenaSugerida")}
+              </div>
+            )}
+
+            <span className="font-mono font-bold tabular-nums text-cyan-300 shrink-0">
               {formatearMonedaArs(montoSenaSugerida)}
             </span>
           </div>
@@ -565,7 +601,7 @@ export function ResumenCotizacionLateral({
 
         {/* Nota si incluye mantenimiento recurrente (separado del total y descuento inicial) */}
         {!esCotizacionAMedida && adicionalRecurrente && totalAbonoMensual > 0 && (
-          <p className="text-[11px] font-mono text-realce-300/95 bg-realce-500/12 border border-realce-500/25 rounded-xl px-3 py-1.5">
+          <p className="text-[11px] font-mono tabular-nums text-amber-200 bg-amber-500/12 border border-amber-400/30 rounded-xl px-3 py-1.5">
             {traducciones("notaAbonoMensual")}{" "}
             {formatearMonedaArs(totalAbonoMensual)}/mes.
           </p>
@@ -574,8 +610,8 @@ export function ResumenCotizacionLateral({
         {/* Botones de Acción Comercial (Se habilitan al hacer clic en 'Finalizar' en el último paso) */}
         <div className="flex flex-col gap-1.5 mt-0.5">
           {!cotizacionFinalizada && (
-            <p className="text-[10.5px] font-mono text-neutral-400 flex items-center justify-center gap-1.5 text-center whitespace-nowrap overflow-hidden text-ellipsis">
-              <Lock className="w-3 h-3 text-neutral-500 shrink-0" />
+            <p className="text-[11px] font-mono text-neutral-400 flex items-center justify-center gap-1.5 text-center whitespace-nowrap overflow-hidden text-ellipsis">
+              <Lock className="w-3 h-3 text-neutral-400 shrink-0" aria-hidden="true" />
               <span className="truncate">{traducciones("avisoBotonesBloqueados")}</span>
             </p>
           )}
@@ -586,7 +622,7 @@ export function ResumenCotizacionLateral({
                 href={urlPdfFinal}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2 px-2.5 rounded-xl font-semibold text-xs bg-[rgb(var(--tema-acento-rgb))] text-black shadow-[0_0_20px_rgba(var(--tema-acento-rgb),0.4)] hover:shadow-[0_0_28px_rgba(var(--tema-acento-rgb),0.6)] hover:scale-[1.01] active:scale-98 transition-all flex items-center justify-center gap-1.5 truncate"
+                className="w-full py-2 px-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-neutral-950 shadow-[0_6px_20px_rgba(245,158,11,0.28)] hover:scale-[1.01] active:scale-[0.99] motion-reduce:transform-none transition-all flex items-center justify-center gap-1.5 truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
               >
                 <FileDown className="w-3.5 h-3.5 shrink-0" />
                 <span className="truncate">{traducciones("botonEnviarDescargarPdf")}</span>
@@ -595,9 +631,9 @@ export function ResumenCotizacionLateral({
               <button
                 type="button"
                 disabled
-                className="w-full py-2 px-2.5 rounded-xl font-semibold text-xs bg-white/5 text-neutral-500 border border-white/10 opacity-50 cursor-not-allowed flex items-center justify-center gap-1.5 truncate"
+                className="w-full py-2 px-2.5 rounded-xl font-semibold text-xs bg-white/[0.04] text-neutral-400 border border-white/10 cursor-not-allowed flex items-center justify-center gap-1.5 truncate"
               >
-                <FileDown className="w-3.5 h-3.5 shrink-0" />
+                <FileDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">{traducciones("botonEnviarDescargarPdf")}</span>
               </button>
             )}
@@ -607,18 +643,18 @@ export function ResumenCotizacionLateral({
                 href={urlWhatsAppFinal}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2 px-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-[rgb(var(--tema-acento-rgb)/0.5)] shadow-[0_0_15px_rgba(var(--tema-acento-rgb),0.2)] transition-all flex items-center justify-center gap-1.5 truncate"
+                className="w-full py-2 px-2.5 rounded-xl font-semibold text-xs bg-white/10 hover:bg-white/15 text-white border border-cyan-400/45 shadow-[0_0_15px_rgba(34,211,238,0.18)] transition-all flex items-center justify-center gap-1.5 truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
-                <MessageCircle className="w-3.5 h-3.5 text-[rgb(var(--tema-acento-claro-rgb))] shrink-0" />
+                <MessageCircle className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                 <span className="truncate">{traducciones("botonComunicarmeConmigo")}</span>
               </a>
             ) : (
               <button
                 type="button"
                 disabled
-                className="w-full py-2 px-2.5 rounded-xl font-medium text-xs bg-white/[0.03] text-neutral-500 border border-white/10 opacity-50 cursor-not-allowed flex items-center justify-center gap-1.5 truncate"
+                className="w-full py-2 px-2.5 rounded-xl font-medium text-xs bg-white/[0.04] text-neutral-400 border border-white/10 cursor-not-allowed flex items-center justify-center gap-1.5 truncate"
               >
-                <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                <MessageCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 <span className="truncate">{traducciones("botonComunicarmeConmigo")}</span>
               </button>
             )}
@@ -640,17 +676,17 @@ export function ResumenCotizacionLateral({
         <button
           type="button"
           onClick={() => setPanelMovilAbierto(true)}
-          className="w-full px-4 py-3 rounded-2xl bg-gradient-to-r from-[#0f243f]/95 via-[#0b182c]/95 to-[#091220]/95 backdrop-blur-xl border border-[rgb(var(--tema-acento-claro-rgb)/0.45)] shadow-[0_12px_35px_rgba(0,0,0,0.85),0_0_24px_rgb(var(--tema-acento-rgb)/0.28)] flex items-center justify-between gap-3 text-left"
+          className="w-full px-4 py-3 rounded-2xl bg-[#0b1018]/90 backdrop-blur-xl border border-white/15 shadow-[0_12px_35px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3 text-left"
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[rgb(var(--tema-acento-rgb)/0.15)] border border-[rgb(var(--tema-acento-rgb)/0.35)] flex items-center justify-center text-[rgb(var(--tema-acento-claro-rgb))] shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-cyan-400/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
               <Receipt className="w-4 h-4" />
             </div>
             <div className="min-w-0">
               <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400 block">
                 {traducciones("verDetalleMovil")}
               </span>
-              <span className="text-sm font-extrabold font-mono text-white block truncate">
+              <span className="text-sm font-extrabold font-mono tabular-nums text-white block truncate">
                 {esCotizacionAMedida
                   ? traducciones("aConvenirCorto")
                   : `${formatearMonedaArs(totalPresupuestado)} ARS`}
@@ -658,7 +694,7 @@ export function ResumenCotizacionLateral({
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[rgb(var(--tema-acento-rgb))] text-black font-semibold text-xs shrink-0">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-neutral-950 font-bold text-xs shrink-0">
             <span>{traducciones("verDetalleMovil")}</span>
             <ChevronUp className="w-3.5 h-3.5" />
           </span>

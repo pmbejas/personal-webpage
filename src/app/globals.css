@@ -63,6 +63,28 @@ html[data-efecto="sin-fondo"] .lienzo-efecto-ambiental {
   display: none !important;
 }
 
+/* Conserva la identidad cian/turquesa original de Bracey sin modificar sus archivos SVG */
+.bracey-color-original {
+  --tema-acento-claro-rgb: 56 189 248;
+  --tema-acento-rgb: 14 165 233;
+  --tema-acento-oscuro-rgb: 2 132 199;
+  --tema-acento-profundo-rgb: 3 105 161;
+}
+
+/* Trama de puntos muy tenue para dar profundidad sutil al fondo oscuro del cotizador */
+.fondo-grilla-puntos-cotizador {
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.065) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+  mask-image: radial-gradient(
+    ellipse 85% 80% at 55% 40%,
+    #000000 50%,
+    transparent 100%
+  );
+}
+
 /* [MEJORA-VISUAL-03] Jerarquía tipográfica real con Plus Jakarta Sans sin aplanar pesos a 600 */
 .fuente-titular,
 [data-v2="true"] h1,
