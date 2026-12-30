@@ -282,7 +282,7 @@ export function ResumenCotizacionLateral({
 
   const renderizarContenidoResumen = (esVistaMovil: boolean) => (
     <div
-      className={`relative rounded-[28px] bg-[#0b1018]/78 backdrop-blur-xl border border-white/[0.10] shadow-[0_24px_64px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)] p-5 sm:p-6 overflow-hidden flex flex-col justify-between ${
+      className={`relative rounded-[28px] bg-[#0b1018]/[0.78] bg-[radial-gradient(ellipse_90%_70%_at_70%_0%,rgba(245,158,11,0.12),rgba(245,158,11,0.05)_50%,transparent_100%)] backdrop-blur-xl border border-white/[0.10] shadow-[0_24px_64px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)] p-5 sm:p-6 overflow-hidden flex flex-col justify-between ${
         esVistaMovil ? "" : "h-full"
       }`}
     >
