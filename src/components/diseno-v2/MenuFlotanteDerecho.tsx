@@ -26,6 +26,9 @@ import {
 import {
   EFECTO_FONDO_POR_DEFECTO,
   guardarEfectoFondoSeleccionado,
+  guardarIntensidadFondo,
+  obtenerIntensidadFondo,
+  INTENSIDAD_PREDETERMINADA,
   LISTA_OPCIONES_EFECTO_FONDO,
   obtenerEfectoFondoAlmacenado,
   TipoEfectoFondo,
@@ -111,6 +114,7 @@ export function MenuFlotanteDerecho() {
   const [mostrarBotonArriba, setMostrarBotonArriba] = useState<boolean>(false);
   const [panelConfiguracionAbierto, setPanelConfiguracionAbierto] = useState<boolean>(false);
   const [temaActivo, setTemaActivo] = useState<TipoTemaColor>("azul");
+  const [intensidad, setIntensidad] = useState(INTENSIDAD_PREDETERMINADA);
   const [efectoFondoActivo, setEfectoFondoActivo] = useState<TipoEfectoFondo>(EFECTO_FONDO_POR_DEFECTO);
 
   const contenedorConfigRef = useRef<HTMLDivElement>(null);
@@ -129,6 +133,8 @@ export function MenuFlotanteDerecho() {
 
   // 1. Sincroniza el tema y efecto ambiental leyendo la propiedad en el DOM o en localStorage
   useEffect(() => {
+    setEfectoFondoActivo(obtenerEfectoFondoAlmacenado());
+    setIntensidad(obtenerIntensidadFondo());
     try {
       const temaEnDocumento = document.documentElement.getAttribute("data-tema") as TipoTemaColor | null;
       if (temaEnDocumento && ["azul", "verde", "ambar", "rosa"].includes(temaEnDocumento)) {
@@ -139,7 +145,6 @@ export function MenuFlotanteDerecho() {
           setTemaActivo(temaAlmacenado);
         }
       }
-      setEfectoFondoActivo(obtenerEfectoFondoAlmacenado());
     } catch {
       // Ignorar si no hay acceso a almacenamiento local
     }
@@ -524,7 +529,7 @@ export function MenuFlotanteDerecho() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.95 }}
                 transition={{ duration: 0.18 }}
-                className="absolute top-full mt-3 right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 lg:top-auto lg:bottom-0 lg:right-full lg:mr-3 lg:left-auto lg:translate-x-0 w-64 p-3.5 rounded-2xl bg-[#0c0a09]/95 backdrop-blur-2xl border border-white/15 shadow-[0_15px_40px_rgba(0,0,0,0.85)] flex flex-col gap-3.5 z-50 text-left"
+                className="absolute top-full mt-3 right-0 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 lg:top-auto lg:bottom-[max(-8rem,calc(19rem-50dvh))] lg:right-full lg:mr-3 lg:left-auto lg:translate-x-0 w-64 max-h-[calc(100dvh-10.5rem)] lg:max-h-[min(calc(100dvh-8rem),calc(50dvh+19rem))] overflow-y-auto overscroll-contain scroll-pb-20 p-3.5 rounded-2xl bg-[#0c0a09]/95 backdrop-blur-2xl border border-white/15 shadow-[0_15px_40px_rgba(0,0,0,0.85)] flex flex-col gap-3.5 z-50 text-left"
               >
                 {/* Cabecera del panel */}
                 <div className="flex items-center justify-between pb-2 border-b border-white/10 gap-2">
@@ -626,6 +631,7 @@ export function MenuFlotanteDerecho() {
                         <button
                           key={efecto.identificador}
                           type="button"
+                          aria-pressed={esEfectoActivo}
                           onClick={() => cambiarEfectoAmbiental(efecto.identificador)}
                           className={`flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-sans transition-all border ${
                             esEfectoActivo
@@ -660,6 +666,26 @@ export function MenuFlotanteDerecho() {
                       );
                     })}
                   </div>
+                  <label className="sticky -bottom-3.5 z-10 mt-3 block border-t border-white/10 bg-[#0c0a09] pt-3 pb-1 text-xs text-neutral-300">
+                    <span className="flex justify-between gap-2">
+                      {traduccionesDock("intensidadFondo")}
+                      <span aria-hidden="true" className="font-mono tabular-nums">{intensidad} %</span>
+                    </span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      value={intensidad}
+                      aria-valuetext={intensidad + " %"}
+                      disabled={efectoFondoActivo === "sin-fondo"}
+                      onChange={(evento) => {
+                        const valor = evento.currentTarget.valueAsNumber;
+                        setIntensidad(valor);
+                        guardarIntensidadFondo(valor);
+                      }}
+                      className="mt-1 h-6 w-full cursor-pointer accent-[rgb(var(--tema-acento-claro-rgb))] focus-visible:outline focus-visible:outline-2 disabled:cursor-default disabled:opacity-40"
+                    />
+                  </label>
                 </div>
               </motion.div>
             )}

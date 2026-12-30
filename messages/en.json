@@ -347,6 +347,7 @@
     "idioma": "Language",
     "colorAcento": "Accent Color",
     "efectoFondo": "Ambient Effect",
+    "intensidadFondo": "Background intensity",
     "volverInicio": "Back to top",
     "volverArriba": "Scroll to top",
     "colores": {
@@ -357,11 +358,14 @@
     },
     "efectos": {
       "sinFondo": "No Effect (Clean Dark)",
-      "humoBokeh": "Fine Smoke & Bokeh",
-      "auroraSeda": "Aurora Borealis",
+      "humoBokeh": "Blue smoke",
+      "auroraSeda": "Polar aurora",
+      "sedaAmbar": "Amber silk",
+      "reflejosAgua": "Water reflections",
+      "viaLactea": "Milky Way",
       "rayosCenitales": "Bokeh & Light Beams",
-      "reticulaDatos": "Cyber-Grid & Pulses",
-      "constelacionBruma": "Reactive Nebula"
+      "reticulaDatos": "Cyber Grid",
+      "constelacionBruma": "Reactive nebula"
     },
     "accesoErp": "Private ERP Portal",
     "cotizador": "Quote Builder"

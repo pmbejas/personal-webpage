@@ -347,6 +347,7 @@
     "idioma": "Idioma",
     "colorAcento": "Cor de Destaque",
     "efectoFondo": "Efeito Ambiental",
+    "intensidadFondo": "Intensidade do fundo",
     "volverInicio": "Voltar ao início",
     "volverArriba": "Voltar ao topo",
     "colores": {
@@ -357,11 +358,14 @@
     },
     "efectos": {
       "sinFondo": "Sem Efeito (Limpo)",
-      "humoBokeh": "Fumaça de Fios & Bokeh",
-      "auroraSeda": "Aurora Boreal",
+      "humoBokeh": "Fumaça azul",
+      "auroraSeda": "Aurora polar",
+      "sedaAmbar": "Seda âmbar",
+      "reflejosAgua": "Reflexos na água",
+      "viaLactea": "Via Láctea",
       "rayosCenitales": "Bokeh & Feixes de Luz",
-      "reticulaDatos": "Retícula Cyber-Grid",
-      "constelacionBruma": "Nebulosa Reativa"
+      "reticulaDatos": "Cyber Grid",
+      "constelacionBruma": "Nebulosa reativa"
     },
     "accesoErp": "Painel Privado (ERP)",
     "cotizador": "Orçador"

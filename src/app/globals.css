@@ -63,6 +63,16 @@ html[data-efecto="sin-fondo"] .lienzo-efecto-ambiental {
   display: none !important;
 }
 
+.lienzo-efecto-ambiental[data-atenuar="true"] {
+  mask-image: radial-gradient(ellipse 36% 37% at 60% 20%, #0004 30%, #000 100%);
+}
+
+@media (max-width: 1023px) {
+  .lienzo-efecto-ambiental[data-atenuar="true"] {
+    mask-image: linear-gradient(90deg, #000b, #0006 22%, #0006 78%, #000b);
+  }
+}
+
 /* Conserva la identidad cian/turquesa original de Bracey sin modificar sus archivos SVG */
 .bracey-color-original {
   --tema-acento-claro-rgb: 56 189 248;
