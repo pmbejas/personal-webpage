@@ -119,8 +119,8 @@ export function TarjetaServicioCotizador({
       }}
       className={`group relative rounded-2xl p-4 sm:p-5 transition-all duration-300 motion-reduce:transition-none cursor-pointer flex flex-col justify-between overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070606] ${
         estaSeleccionado
-          ? "bg-[radial-gradient(120%_90%_at_12%_0%,rgba(34,211,238,0.12)_0%,rgba(12,17,27,0.94)_56%,rgba(9,13,20,0.98)_100%)] border border-cyan-400/85 shadow-[0_0_32px_rgba(34,211,238,0.18),0_14px_34px_rgba(0,0,0,0.68),inset_0_1px_0_rgba(34,211,238,0.25)]"
-          : "bg-[#0c1017]/88 backdrop-blur-sm border border-white/[0.08] shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:border-cyan-400/30 hover:bg-[#0f1520]/92"
+          ? "bg-[radial-gradient(120%_95%_at_15%_0%,rgba(34,211,238,0.20)_0%,rgba(15,28,46,0.95)_52%,rgba(10,17,30,0.98)_100%)] border border-cyan-400 ring-1 ring-cyan-400/45 shadow-[0_0_38px_rgba(34,211,238,0.28),0_16px_38px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(34,211,238,0.40)]"
+          : "bg-[radial-gradient(120%_95%_at_50%_0%,rgba(56,189,248,0.08)_0%,rgba(16,24,39,0.92)_52%,rgba(11,16,26,0.96)_100%)] backdrop-blur-sm border border-cyan-300/[0.22] shadow-[0_14px_34px_rgba(0,0,0,0.62),0_0_22px_rgba(14,165,233,0.07),inset_0_1px_0_rgba(255,255,255,0.10)] hover:border-cyan-300/45 hover:bg-[radial-gradient(120%_95%_at_50%_0%,rgba(56,189,248,0.13)_0%,rgba(18,28,46,0.94)_52%,rgba(12,18,30,0.97)_100%)] hover:shadow-[0_16px_38px_rgba(0,0,0,0.72),0_0_26px_rgba(34,211,238,0.14),inset_0_1px_0_rgba(255,255,255,0.16)]"
       }`}
     >
       {/* Línea superior sutil únicamente en la tarjeta seleccionada */}
